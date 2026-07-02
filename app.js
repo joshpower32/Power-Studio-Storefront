@@ -14,6 +14,11 @@ const CONFIG = {
   stripeLink: "https://buy.stripe.com/fZucN7dxt5IF17CcdP9oc00",
   aboutPortraitImage: "assets/joshua-portrait.jpg",
   aboutPortraitQuery: "photographer with laptop portrait",
+  // Founding-client launch offer: the website package fee is waived when a
+  // package is paired with any care plan. Bump spotsTaken each time a
+  // founding client signs on; when spotsTaken reaches spots (or you set
+  // enabled: false) the promo bar, section, and cart waiver all turn off.
+  founding: { enabled: true, spots: 5, spotsTaken: 0 },
 };
 
 /* ---------- Framework demos ---------- */
@@ -138,9 +143,36 @@ function media(item, seed, alt) {
 }
 
 /* =====================================================================
+   Founding-client offer
+   ===================================================================== */
+function foundingSpotsLeft() {
+  const f = CONFIG.founding;
+  return f && f.enabled ? Math.max(0, f.spots - (f.spotsTaken || 0)) : 0;
+}
+const foundingActive = () => foundingSpotsLeft() > 0;
+
+/* =====================================================================
    Cart
    ===================================================================== */
 let cart = JSON.parse(localStorage.getItem("ps_cart") || "[]");
+
+/* Single source of truth for cart math — used by the drawer totals, the
+   checkout button, and the deposit modal so the numbers never disagree.
+   Founding offer waives the package fee (needs package + care plan in the
+   cart) and replaces the $50 web+photo bundle discount. */
+function cartPricing() {
+  const pkg = cart.find((i) => i.type === "package");
+  const careItem = cart.find((i) => i.type === "care");
+  const nonCare = cart.filter((i) => i.type !== "care");
+  const subtotal = nonCare.reduce((s, i) => s + (i.price || 0), 0);
+  const hasPhoto = cart.some((i) => i.type === "photo");
+  const foundingApplied = foundingActive() && !!pkg && !!careItem;
+  const foundingEligible = foundingActive() && !!pkg && !careItem;
+  const foundingWaiver = foundingApplied ? (pkg.price || 0) : 0;
+  const bundleDiscount = (!foundingApplied && pkg && hasPhoto) ? 50 : 0;
+  const projectTotal = Math.max(0, subtotal - foundingWaiver - bundleDiscount);
+  return { pkg, careItem, nonCare, subtotal, hasPhoto, foundingApplied, foundingEligible, foundingWaiver, bundleDiscount, projectTotal };
+}
 
 function saveCart() {
   localStorage.setItem("ps_cart", JSON.stringify(cart));
@@ -241,12 +273,7 @@ function renderCartItems() {
   list.querySelectorAll("[data-remove]").forEach((btn) =>
     btn.addEventListener("click", () => removeFromCart(btn.dataset.remove)));
 
-  const nonCare = cart.filter((i) => i.type !== "care");
-  const careItem = cart.find((i) => i.type === "care");
-  const subtotal = nonCare.reduce((s, i) => s + (i.price || 0), 0);
-  const hasBundle = cart.some((i) => i.type === "package") && cart.some((i) => i.type === "photo");
-  const discount = hasBundle ? 50 : 0;
-  const projectTotal = subtotal - discount;
+  const { nonCare, careItem, subtotal, foundingApplied, foundingEligible, foundingWaiver, bundleDiscount, projectTotal } = cartPricing();
 
   const totalsEl = $("cartTotals");
   if (totalsEl) {
@@ -254,8 +281,14 @@ function renderCartItems() {
     if (nonCare.length > 0) {
       html += `<div class="cart-total-row"><span>Subtotal</span><span>${money(subtotal)}</span></div>`;
     }
-    if (hasBundle) {
-      html += `<div class="cart-total-row cart-discount-row"><span>◆ Bundle discount <small>(web + photo)</small></span><span>−$50</span></div>`;
+    if (foundingApplied) {
+      html += `<div class="cart-total-row cart-discount-row"><span>◆ Founding offer <small>(package fee waived)</small></span><span>−${money(foundingWaiver)}</span></div>`;
+    }
+    if (foundingEligible) {
+      html += `<div class="cart-hint-row">◆ Add any care plan to claim the <a href="#founding">founding offer</a> — your package fee gets waived</div>`;
+    }
+    if (bundleDiscount) {
+      html += `<div class="cart-total-row cart-discount-row"><span>◆ Bundle discount <small>(web + photo)</small></span><span>−$${bundleDiscount}</span></div>`;
     }
     if (careItem) {
       html += `<div class="cart-total-row cart-care-row"><span>${esc(careItem.name)} <em style="font-size:.76rem;color:var(--muted);font-style:normal">(monthly)</em></span><span>${money(careItem.price)}<small style="font-size:.72rem;color:var(--muted)">/mo</small></span></div>`;
@@ -264,6 +297,8 @@ function renderCartItems() {
       html += `<div class="cart-grand-total"><span>Total</span><span>${money(projectTotal)}</span></div>`;
     }
     totalsEl.innerHTML = html;
+    const hintLink = totalsEl.querySelector(".cart-hint-row a");
+    if (hintLink) hintLink.addEventListener("click", closeCartDrawer);
   }
 
   updateCheckoutButton();
@@ -281,12 +316,16 @@ function updateCheckoutButton() {
   const onlyCare = hasCare && !hasPackage && !hasPhoto && !hasAddon;
 
   if (hasPackage || hasPhoto) {
-    const subtotal = cart.filter((i) => i.type !== "care").reduce((s, i) => s + (i.price || 0), 0);
-    const discount = (hasPackage && hasPhoto) ? 50 : 0;
-    const projectTotal = subtotal - discount;
+    const { foundingApplied, bundleDiscount, projectTotal } = cartPricing();
     btn.textContent = `Reserve — pay ${money(CONFIG.deposit)} deposit`;
     btn.dataset.mode = "deposit";
-    if (note) note.textContent = `${money(CONFIG.deposit)} deposit applied to your ${money(projectTotal)} total${discount ? ` (incl. $${discount} bundle saving)` : ""}`;
+    if (note) {
+      note.textContent = foundingApplied && projectTotal === 0
+        ? `Founding offer applied — the ${money(CONFIG.deposit)} deposit is your entire build cost`
+        : foundingApplied
+          ? `Founding offer applied — ${money(CONFIG.deposit)} deposit goes toward your ${money(projectTotal)} balance (package fee waived)`
+          : `${money(CONFIG.deposit)} deposit applied to your ${money(projectTotal)} total${bundleDiscount ? ` (incl. $${bundleDiscount} bundle saving)` : ""}`;
+    }
   } else if (onlyCare) {
     const careItem = cart.find((i) => i.type === "care");
     btn.textContent = `Subscribe to ${careItem.name} →`;
@@ -314,15 +353,10 @@ function handleCartCheckout() {
 }
 
 function openCartDepositModal() {
-  const nonCare = cart.filter((i) => i.type !== "care");
-  const careItem = cart.find((i) => i.type === "care");
-  const subtotal = nonCare.reduce((s, i) => s + (i.price || 0), 0);
-  const hasPackage = cart.some((i) => i.type === "package");
-  const hasPhoto = cart.some((i) => i.type === "photo");
-  const hasBundle = hasPackage && hasPhoto;
-  const discount = hasBundle ? 50 : 0;
-  const projectTotal = subtotal - discount;
-  const isPhotoOnly = !hasPackage && hasPhoto;
+  const { pkg, nonCare, hasPhoto, foundingApplied, foundingWaiver, bundleDiscount, projectTotal } = cartPricing();
+  const hasBundle = bundleDiscount > 0;
+  const discount = bundleDiscount;
+  const isPhotoOnly = !pkg && hasPhoto;
 
   const itemRows = cart.map((i) => {
     const isCare = i.type === "care";
@@ -336,6 +370,14 @@ function openCartDepositModal() {
     ? `<div class="co-line co-discount-line"><span>◆ Bundle discount <small>(web + photo · travel incl.)</small></span><span class="co-discount-amt">−$${discount}</span></div>`
     : "";
 
+  const foundingRow = foundingApplied
+    ? `<div class="co-line co-discount-line"><span>◆ Founding client offer <small>(package fee waived)</small></span><span class="co-discount-amt">−${money(foundingWaiver)}</span></div>`
+    : "";
+
+  const foundingNote = foundingApplied
+    ? ` <b>Founding offer applied:</b> your package fee is waived — you cover the deposit, your domain at cost (~$20/yr), and your care plan monthly (3-month minimum, then cancel anytime). All I ask is an honest Google review once your site is live.`
+    : "";
+
   $("checkoutBody").innerHTML = `
     <div class="co-head">
       <h3>${isPhotoOnly ? "Book your session" : "Reserve your project"}</h3>
@@ -347,6 +389,7 @@ function openCartDepositModal() {
     </div>
     <div class="co-sum">
       ${itemRows}
+      ${foundingRow}
       ${bundleRow}
       ${nonCare.length > 0 ? `<div class="co-line co-total"><span>Project total</span><b>${money(projectTotal)}</b></div>` : ""}
       <div class="co-line co-total"><span>Pay now to reserve</span><b class="co-deposit-b">${money(CONFIG.deposit)}</b></div>
@@ -354,7 +397,7 @@ function openCartDepositModal() {
     <div class="co-pay">
       <button class="btn btn-primary btn-block" id="coPayBtn">Pay ${money(CONFIG.deposit)} deposit →</button>
     </div>
-    <p class="co-note" id="coNote">Your order summary is emailed to us the moment you click — so I know exactly what you want before your deposit lands. Deposit credited to your total. No HST. Stripe-secured. <a href="#policies" id="coPolicies">Refund policy</a>.</p>
+    <p class="co-note" id="coNote">Your order summary is emailed to us the moment you click — so I know exactly what you want before your deposit lands. Deposit credited to your total.${foundingNote} No HST. Stripe-secured. <a href="#policies" id="coPolicies">Refund policy</a>.</p>
     <p class="co-or">Not ready? <a href="#contact" id="coConsult">Book a free 15-min consult instead →</a></p>`;
 
   $("coPayBtn").addEventListener("click", async () => {
@@ -378,13 +421,16 @@ function openCartDepositModal() {
       return `  • ${i.typeLabel}: ${i.name} — ${i.priceDisplay}${suffix}${note}`;
     }).join("\n");
     const discountLine = hasBundle ? `\n  🎉 Bundle discount (web + photo, travel within Hamilton incl.) — −$50` : "";
+    const foundingEmailLine = foundingApplied
+      ? `\n  ⭐ FOUNDING CLIENT OFFER — package fee waived (−${money(foundingWaiver)}). Invoice only the domain at cost + their care plan (3-month minimum). Ask for a Google review + referral at launch, then bump CONFIG.founding.spotsTaken.`
+      : "";
     const balanceLine = nonCare.length > 0
       ? `\nBalance to invoice after deposit: ${money(Math.max(0, projectTotal - CONFIG.deposit))}`
       : "";
     const emailBody =
       `New $${CONFIG.deposit} booking deposit incoming via Stripe.\n\n` +
       `Customer: ${nameVal}\nEmail: ${emailVal}\n\n` +
-      `Order summary:\n${cartLines}${discountLine}\n` +
+      `Order summary:\n${cartLines}${foundingEmailLine}${discountLine}\n` +
       `${nonCare.length > 0 ? `\nProject total (excl. care plan): ${money(projectTotal)}` : ""}` +
       `\nDeposit paid via Stripe: ${money(CONFIG.deposit)}` +
       `${balanceLine}\n\n` +
@@ -710,4 +756,14 @@ renderCartItems();
   const ph = PEXELS_PHOTOS[CONFIG.aboutPortraitQuery];
   const url = CONFIG.aboutPortraitImage || (ph ? px(ph.u, 800) : null);
   if (url) $("aboutPortrait").style.backgroundImage = `url("${url}")`;
+})();
+(() => {
+  // Founding offer: reveal the promo bar + section while spots remain
+  if (!foundingActive()) return;
+  const left = foundingSpotsLeft();
+  document.querySelectorAll("[data-founding-total]").forEach((el) => (el.textContent = CONFIG.founding.spots));
+  $("foundingBarSpots").textContent = `${left} of ${CONFIG.founding.spots} spots left.`;
+  $("foundingSpotsLeft").textContent = `Only ${left} of ${CONFIG.founding.spots} founding spots left.`;
+  $("foundingBar").hidden = false;
+  $("founding").hidden = false;
 })();

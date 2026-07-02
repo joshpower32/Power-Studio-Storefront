@@ -31,8 +31,32 @@
     <meta name="twitter:image" content="https://powerstudiostorefront.com/assets/share-card.jpg">
 
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Local-business structured data for Google local search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Power Studio",
+      "url": "https://powerstudiostorefront.com/",
+      "image": "https://powerstudiostorefront.com/assets/share-card.jpg",
+      "description": "Custom websites and professional photography for local small businesses, professionals, and freelancers across Hamilton and the Greater Toronto Area.",
+      "telephone": "+1-905-531-9930",
+      "email": "josh@powerstudiostorefront.com",
+      "founder": { "@type": "Person", "name": "Joshua Power" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Hamilton", "addressRegion": "ON", "addressCountry": "CA" },
+      "areaServed": ["Hamilton", "Greater Toronto Area"],
+      "priceRange": "$99–$2,400+"
+    }
+    </script>
 </head>
 <body>
+    <!-- ===== Founding-client offer bar (shown by app.js while the offer is on) ===== -->
+    <a class="promo-bar" id="foundingBar" href="#founding" hidden>
+        <span class="promo-bar-text"><b>◆ Founding Client Offer</b> — I'm waiving the website package fee for my first few clients. <span id="foundingBarSpots"></span></span>
+        <span class="promo-bar-cta">See the deal →</span>
+    </a>
+
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -131,6 +155,41 @@
         </div>
     </section>
 
+    <!-- ===== Founding client offer (shown by app.js while the offer is on) ===== -->
+    <section id="founding" class="section founding-section" hidden>
+        <div class="wrap">
+            <div class="founding-card">
+                <span class="founding-tag">Limited launch offer</span>
+                <p class="eyebrow">Founding clients</p>
+                <h2>Get your website package fee waived — be one of my first <span data-founding-total>5</span> clients.</h2>
+                <p class="founding-lede">I'm launching Power Studio and building my Hamilton portfolio, so my first few clients get a deal I'll never run again: pick <b>any website package</b> — a <b>$599–$2,400 value</b> — and the package fee is waived. You cover only the essentials.</p>
+                <div class="founding-cols">
+                    <div class="founding-col">
+                        <h3>What you pay</h3>
+                        <ul>
+                            <li><b>$99</b> booking deposit — that's your entire build cost</li>
+                            <li><b>~$20/yr</b> domain registration, billed at cost</li>
+                            <li>The monthly <a href="#care">care plan</a> of your choice, <b>from $29/mo</b> — hosting, updates, and edits (3-month minimum, then cancel anytime)</li>
+                        </ul>
+                    </div>
+                    <div class="founding-col">
+                        <h3>All I ask in return</h3>
+                        <ul>
+                            <li>An honest Google review once your site is live</li>
+                            <li>If you're happy with it, mention me to a friend, coworker, or fellow business owner who needs a site</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="founding-how">To claim it, add any <a href="#pricing">website package</a> plus a <a href="#care">care plan</a> to your cart — the package fee comes off automatically. <b><span id="foundingSpotsLeft"></span></b></p>
+                <div class="founding-actions">
+                    <a class="btn btn-primary" href="#pricing">Claim a founding spot</a>
+                    <a class="btn btn-outline" href="#contact">Ask me about it first</a>
+                </div>
+                <p class="fineprint">First come, first served. Add-ons and photography sessions are priced normally, and the founding offer can't be combined with the web + photo bundle discount. Founding care plans have a 3-month minimum, then continue month-to-month — cancel anytime after.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ===== Pricing: website packages ===== -->
     <section id="pricing" class="section">
         <div class="wrap">
@@ -168,6 +227,7 @@
             </div>
             <div class="photo-grid" id="photoGrid"></div>
             <p class="pricing-foot light">Bundle any website package with a photo session and <b>save $50</b>. Travel within Hamilton included.</p>
+            <p class="pricing-foot light">◆ <b>Free reshoot guarantee</b> — if you're not happy with your photos from a real estate, product, or headshot session, I'll shoot it again at no charge.</p>
         </div>
     </section>
 
@@ -226,6 +286,7 @@
                 <div class="field-row">
                     <div class="field"><label>Interested in<select name="package" id="contactPackage">
                         <option>Not sure yet</option>
+                        <option>Founding client offer</option>
                         <option>Starter Site</option><option>Business Site</option><option>Commerce / Pro Site</option>
                         <option>Photography only</option><option>Care plan</option>
                     </select></label></div>
@@ -262,7 +323,7 @@
             <div class="policy-grid">
                 <div class="policy-card">
                     <h3>Deposits &amp; refunds</h3>
-                    <p>A booking deposit reserves your spot and is credited toward your project total. If you cancel <b>within 7 days</b> of paying and before work has started, your deposit is fully refundable. Once design or shooting work has begun, the deposit covers time already spent and is non-refundable, but any unused balance you’ve pre-paid is returned. Completed website and photography work is delivered as agreed; refunds on completed work are handled case-by-case in good faith.</p>
+                    <p>A booking deposit reserves your spot and is credited toward your project total. If you cancel <b>within 7 days</b> of paying and before work has started, your deposit is fully refundable. Once design or shooting work has begun, the deposit covers time already spent and is non-refundable, but any unused balance you’ve pre-paid is returned. Completed website and photography work is delivered as agreed; refunds on completed work are handled case-by-case in good faith. Real estate, product, and headshot sessions include a <b>free reshoot guarantee</b> — if you’re not happy with the results, I’ll shoot the session again at no charge.</p>
                 </div>
                 <div class="policy-card">
                     <h3>Pricing &amp; taxes</h3>

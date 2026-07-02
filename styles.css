@@ -53,6 +53,35 @@ em { color: var(--brand); font-style: italic; }
 .icon-btn { background: none; border: none; font-size: 1.7rem; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px; }
 .icon-btn:hover { color: var(--ink); }
 
+/* ---------- Founding-offer promo bar ---------- */
+.promo-bar { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; background: linear-gradient(90deg, var(--brand-dark), var(--brand)); color: #14110a; padding: 9px 20px; font-size: .88rem; text-align: center; line-height: 1.4; }
+.promo-bar[hidden] { display: none; }
+.promo-bar:hover { text-decoration: none; filter: brightness(1.05); }
+.promo-bar b { font-weight: 800; }
+.promo-bar-cta { font-weight: 700; white-space: nowrap; border-bottom: 1px solid rgba(20,17,10,.4); }
+
+/* ---------- Founding-offer section ---------- */
+.founding-section { padding-bottom: 0; }
+.founding-card { position: relative; background: linear-gradient(160deg, var(--surface-2), var(--surface)); border: 1px solid var(--brand); box-shadow: 0 0 0 1px var(--brand) inset, var(--shadow-md); border-radius: var(--radius); padding: 44px 40px 34px; max-width: 880px; margin: 0 auto; text-align: center; }
+.founding-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--brand); color: #14110a; font-size: .74rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.founding-card h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 .8rem; }
+.founding-lede { color: #cbc9c2; max-width: 44em; margin: 0 auto 26px; }
+.founding-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; margin-bottom: 22px; }
+.founding-col { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px 22px; }
+.founding-col h3 { font-size: 1.08rem; margin: 0 0 10px; color: var(--brand); }
+.founding-col ul { list-style: none; padding: 0; margin: 0; }
+.founding-col li { padding: 7px 0 7px 26px; position: relative; font-size: .92rem; color: var(--muted); border-top: 1px solid var(--line); }
+.founding-col li:first-child { border-top: none; }
+.founding-col li::before { content: "✓"; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+.founding-col li b { color: var(--ink); }
+.founding-how { color: var(--muted); font-size: .95rem; margin: 0 0 22px; }
+.founding-how b { color: var(--brand); }
+.founding-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+
+/* ---------- Cart founding hint ---------- */
+.cart-hint-row { font-size: .8rem; color: var(--brand); background: var(--brand-soft); border: 1px dashed var(--brand); border-radius: var(--radius-sm); padding: 8px 12px; line-height: 1.45; }
+.cart-hint-row a { font-weight: 700; text-decoration: underline; }
+
 /* ---------- Header / nav ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(15,15,19,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; gap: 18px; height: 70px; }
@@ -288,6 +317,7 @@ em { color: var(--brand); font-style: italic; }
     line-height: 1;
     pointer-events: none;
 }
+.cart-badge[hidden] { display: none; }
 
 /* ---------- Cart overlay ---------- */
 .cart-overlay {
@@ -491,9 +521,14 @@ em { color: var(--brand); font-style: italic; }
     .about-portrait { max-width: 320px; order: -1; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
 }
+@media (max-width: 900px) {
+    .founding-cols { grid-template-columns: 1fr; }
+    .founding-card { padding: 38px 24px 28px; }
+}
 @media (max-width: 480px) {
     .field-row { grid-template-columns: 1fr; }
     .co-contact-row { grid-template-columns: 1fr; }
     .strip-inner { grid-template-columns: 1fr; }
     .process-steps { grid-template-columns: 1fr; }
+    .promo-bar { font-size: .8rem; gap: 6px; }
 }
