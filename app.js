@@ -23,6 +23,9 @@ const CONFIG = {
 
 /* ---------- Framework demos ---------- */
 const PORTFOLIO = [
+  { id: "fitness", name: "Fitness Studio", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Fitness-Studio-Framework/",
+    desc: "Our premium tier: 3D animated hero, scroll effects, live class schedule, and membership tiers — for gyms, HIIT boxes, yoga studios, and trainers.",
+    tags: ["3D / Premium", "Schedule", "Memberships"], preview: "https://joshpower32.github.io/Fitness-Studio-Framework/" },
   { id: "photography", name: "Photography Studio", tagline: "Creative portfolio", url: "https://joshpower32.github.io/Joes-Photography-Framework/",
     desc: "A bold, image-first site with a searchable gallery plus hire-me and contact pages — for photographers, videographers, and creatives.",
     tags: ["Gallery", "Creative"], preview: "https://joshpower32.github.io/Joes-Photography-Framework/" },
