@@ -32,6 +32,9 @@ const PORTFOLIO = [
   { id: "medspa", name: "Medspa & Skin Clinic", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Med-Spa-Framework/",
     desc: "Premium tier: silk-smooth 3D hero, a treatment finder that turns browsers into consult bookings, honest pricing, and memberships — for medspas, laser clinics, and injectors.",
     tags: ["3D / Premium", "Treatment finder", "Memberships"], preview: "https://joshpower32.github.io/Med-Spa-Framework/" },
+  { id: "church", name: "Church & Community", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Church-Framework/",
+    desc: "Premium tier: candlelit 3D hero, a ministry finder that helps visitors find their place, plan-a-visit form, and giving — for churches, charities, and community organizations.",
+    tags: ["3D / Premium", "Ministry finder", "Plan a visit"], preview: "https://joshpower32.github.io/Church-Framework/" },
   { id: "photography", name: "Photography Studio", tagline: "Creative portfolio", url: "https://joshpower32.github.io/Joes-Photography-Framework/",
     desc: "A bold, image-first site with a searchable gallery plus hire-me and contact pages — for photographers, videographers, and creatives.",
     tags: ["Gallery", "Creative"], preview: "https://joshpower32.github.io/Joes-Photography-Framework/" },
@@ -69,9 +72,9 @@ const PACKAGES = [
   { id: "business", name: "Business Site", price: 1199, featured: true, for: "Contractors, agents, shops, restaurants — most local businesses.",
     stripeLink: "https://buy.stripe.com/9B68wR50X2wtaIc4Ln9oc02",
     features: ["Up to 5 sections / pages", "Custom design + your branding", "Gallery or listings", "Lead-capture forms", "Basic SEO setup", "2 rounds of revisions", "Live in about 2 weeks"] },
-  { id: "commerce", name: "Commerce / Pro", price: 2400, priceSuffix: "+", for: "Online stores, bookings, inventory, member logins.",
+  { id: "commerce", name: "Commerce / Premium", price: 2400, priceSuffix: "+", for: "Online stores, bookings, and the premium treatment — 3D heroes, agency-grade animation.",
     stripeLink: "https://buy.stripe.com/8x2cN750Xb2Z03y2Df9oc03",
-    features: ["Everything in Business", "E-commerce or dynamic data", "Online payments setup", "Booking / accounts (Firebase)", "Priority build", "3 rounds of revisions"] },
+    features: ["Everything in Business", "3D animated hero + premium motion pass", "E-commerce or dynamic data", "Online payments setup", "Booking / accounts (Firebase)", "Priority build", "3 rounds of revisions"] },
 ];
 
 /* ---------- Add-ons (id + priceNum added for cart) ---------- */

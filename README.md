@@ -21,7 +21,7 @@ All content lives in arrays at the top of `app.js`:
 
 ## Pricing (CAD) — chosen to be competitive locally *and* sustainable
 
-**Websites:** Starter **$599** · Business **$1,199** (most popular) · Commerce/Pro **$2,400+**
+**Websites:** Starter **$599** · Business **$1,199** (most popular) · Commerce/Premium **$2,400+**
 **Care plans (recurring):** Basic **$29/mo** · Plus **$59/mo** · Pro **$99/mo**
 **Photography:** Real estate **$199/property** · Business/product **$249** · Headshots **$149** · Events **$99/hr**
 
