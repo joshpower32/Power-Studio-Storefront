@@ -24,7 +24,7 @@ const CONFIG = {
 /* ---------- Framework demos ---------- */
 const PORTFOLIO = [
   { id: "fitness", name: "Fitness Studio", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Fitness-Studio-Framework/",
-    desc: "Our premium tier: 3D animated hero, scroll effects, live class schedule, and membership tiers — for gyms, HIIT boxes, yoga studios, and trainers.",
+    desc: "My premium tier: 3D animated hero, scroll effects, live class schedule, and membership tiers — for gyms, HIIT boxes, yoga studios, and trainers.",
     tags: ["3D / Premium", "Schedule", "Memberships"], preview: "https://joshpower32.github.io/Fitness-Studio-Framework/" },
   { id: "tattoo", name: "Tattoo Studio", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Tattoo-Studio-Framework/",
     desc: "Premium tier: ink-dark 3D hero, a portfolio that filters by style, artist profiles, session rates, and a consult form that books work — for tattoo and piercing studios.",
@@ -116,6 +116,22 @@ const PHOTO = [
     desc: "Openings, parties, and community events. 2-hour minimum.", query: "event photography party" },
 ];
 
+/* ---------- Marketing & branding (priceNum added for cart) ----------
+   The same treatment as PowerStudio's own logo, cards, and lockscreen kit,
+   for clients. No Stripe links yet: falls back to the deposit checkout. */
+const MARKETING = [
+  { id: "logo",    name: "Logo & brand kit",       price: "$149", priceNum: 149, unit: "one-time",
+    desc: "Custom logo, colour palette, and font pairing — files sized for web, print, and social.", query: "logo design sketch" },
+  { id: "cards",   name: "Business cards",         price: "$79",  priceNum: 79,  unit: "design",
+    desc: "Double-sided card design with print-ready files, plus a digital card for your phone.", query: "business card design" },
+  { id: "social",  name: "Social media kit",       price: "$129", priceNum: 129, unit: "one-time",
+    desc: "Facebook, Instagram, and Google Business profile + cover graphics and 6 post templates.", query: "social media marketing phone" },
+  { id: "signs",   name: "Yard signs & decals",    price: "$89",  priceNum: 89,  unit: "design",
+    desc: "Lawn sign, vehicle magnet, or decal design — print-ready for any local print shop.", query: "yard sign design print" },
+  { id: "brandbundle", name: "Brand starter bundle", price: "$299", priceNum: 299, unit: "save ~$60", featured: true,
+    desc: "Logo & brand kit + business cards + social media kit. Everything a new business needs to look established.", query: "branding stationery mockup" },
+];
+
 /* =====================================================================
    Utilities
    ===================================================================== */
@@ -147,6 +163,11 @@ const PEXELS_PHOTOS = {
   "professional headshot portrait": { u: "https://images.pexels.com/photos/33605541/pexels-photo-33605541.jpeg", p: "Tochukwu  Ekeh" },
   "event photography party": { u: "https://images.pexels.com/photos/15864911/pexels-photo-15864911.jpeg", p: "Danik Prihodko" },
   "photographer with laptop portrait": { u: "https://images.pexels.com/photos/35933268/pexels-photo-35933268.jpeg", p: "Aidem Studios" },
+  "logo design sketch": { u: "https://images.pexels.com/photos/2324808/pexels-photo-2324808.jpeg", p: "Kelvin Valerio" },
+  "business card design": { u: "https://images.pexels.com/photos/5706020/pexels-photo-5706020.jpeg", p: "Kaboompics.com" },
+  "social media marketing phone": { u: "https://images.pexels.com/photos/6956303/pexels-photo-6956303.jpeg", p: "Eva Bronzini" },
+  "yard sign design print": { u: "https://images.pexels.com/photos/5650026/pexels-photo-5650026.jpeg", p: "Kaboompics.com" },
+  "branding stationery mockup": { u: "https://images.pexels.com/photos/8970685/pexels-photo-8970685.jpeg", p: "Ann Poan" },
 };
 // Size an image via Pexels CDN params (w = target width in px)
 const px = (u, w) => `${u}?auto=compress&cs=tinysrgb&w=${w}`;
@@ -634,6 +655,37 @@ function renderPhoto() {
 }
 
 /* =====================================================================
+   Render: marketing & branding
+   ===================================================================== */
+function renderMarketing() {
+  $("marketingGrid").innerHTML = MARKETING.map((m, i) => `
+    <div class="photo-card${m.featured ? " featured" : ""}">
+      <div class="photo-media" data-k="mkt${m.id}">${media(m, i + 6, m.name)}</div>
+      <div class="photo-body">
+        <h3>${esc(m.name)}${m.featured ? ' <span style="font-size:.65rem;color:var(--gold,#c9a227);letter-spacing:.08em;text-transform:uppercase;">◆ Best value</span>' : ""}</h3>
+        <p>${esc(m.desc)}</p>
+        <span class="photo-price">${esc(m.price)} <small style="font-size:.7rem;color:var(--muted)">${esc(m.unit)}</small></span>
+        <button class="btn btn-ghost btn-sm btn-block" data-marketing="${m.id}">Add to cart</button>
+      </div>
+    </div>`).join("");
+
+  $("marketingGrid").querySelectorAll("[data-marketing]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const m = MARKETING.find((x) => x.id === b.dataset.marketing);
+      if (!m) return;
+      addToCart({
+        id: "marketing-" + m.id,
+        type: "marketing",
+        typeLabel: "Branding",
+        name: m.name,
+        price: m.priceNum,
+        priceDisplay: m.price,
+        priceSuffix: m.unit,
+      });
+    }));
+}
+
+/* =====================================================================
    Checkout / deposit modal (kept for cart and legacy single-item flow)
    ===================================================================== */
 const modal = $("checkoutModal");
@@ -765,6 +817,7 @@ renderPackages();
 renderAddons();
 renderCare();
 renderPhoto();
+renderMarketing();
 updateCartCount();
 renderCartItems();
 (() => {
