@@ -18,7 +18,7 @@ const CONFIG = {
   // package is paired with any care plan. Bump spotsTaken each time a
   // founding client signs on; when spotsTaken reaches spots (or you set
   // enabled: false) the promo bar, section, and cart waiver all turn off.
-  founding: { enabled: true, spots: 5, spotsTaken: 0 },
+  founding: { enabled: true, spots: 5, spotsTaken: 1 },
 };
 
 /* ---------- Framework demos ---------- */
