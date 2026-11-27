@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    Everything sellable is data-driven below. To ADD A NEW FRAMEWORK demo,
    add one entry to PORTFOLIO. To change pricing, edit PACKAGES / CARE /
-   PHOTO / ADDONS. To take real payments, drop your Stripe Payment Link /
+   ADDONS. To take real payments, drop your Stripe Payment Link /
    PayPal.Me / e-transfer email into CONFIG.
    ===================================================================== */
 
@@ -13,12 +13,6 @@ const CONFIG = {
   // This Stripe link should be your $99 booking-deposit product in Stripe.
   stripeLink: "https://buy.stripe.com/fZucN7dxt5IF17CcdP9oc00",
   aboutPortraitImage: "assets/joshua-portrait.jpg",
-  aboutPortraitQuery: "photographer with laptop portrait",
-  // Founding-client launch offer: the website package fee is waived when a
-  // package is paired with any care plan. Bump spotsTaken each time a
-  // founding client signs on; when spotsTaken reaches spots (or you set
-  // enabled: false) the promo bar, section, and cart waiver all turn off.
-  founding: { enabled: true, spots: 5, spotsTaken: 1 },
 };
 
 /* ---------- Framework demos ---------- */
@@ -35,9 +29,6 @@ const PORTFOLIO = [
   { id: "church", name: "Church & Community", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Church-Framework/",
     desc: "Premium tier: candlelit 3D hero, a ministry finder that helps visitors find their place, plan-a-visit form, and giving — for churches, charities, and community organizations.",
     tags: ["3D / Premium", "Ministry finder", "Plan a visit"], preview: "https://joshpower32.github.io/Church-Framework/" },
-  { id: "photography", name: "Photography Studio", tagline: "Creative portfolio", url: "https://joshpower32.github.io/Joes-Photography-Framework/",
-    desc: "A bold, image-first site with a searchable gallery plus hire-me and contact pages — for photographers, videographers, and creatives.",
-    tags: ["Gallery", "Creative"], preview: "https://joshpower32.github.io/Joes-Photography-Framework/" },
   { id: "realestate", name: "Real Estate Agent", tagline: "Agent site", url: "https://joshpower32.github.io/Real-Estate-Framework/",
     desc: "For real estate agents, salespeople, and interior decorators — property listings, mortgage calculator, and lead-capture forms that bring you buyer and seller leads.",
     tags: ["Listings", "Lead capture"], preview: "https://joshpower32.github.io/Real-Estate-Framework/" },
@@ -45,10 +36,10 @@ const PORTFOLIO = [
     desc: "A full e-commerce store with cart, checkout, and stock — for florists, bakeries, and any small shop selling online.",
     tags: ["E-commerce", "Cart & checkout"], preview: "https://joshpower32.github.io/Flower-Shop-Framework/" },
   { id: "restaurant", name: "Restaurant / Café", tagline: "Menu & reservations", url: "https://joshpower32.github.io/Restaurant-Framework/",
-    desc: "Filterable menu with dietary tags, photo gallery, guest reviews, and online reservations — for restaurants, cafés, bistros, pizzerias, and food trucks.",
+    desc: "Filterable menu with dietary tags, image gallery, guest reviews, and online reservations — for restaurants, cafés, bistros, pizzerias, and food trucks.",
     tags: ["Menu", "Reservations"], preview: "https://joshpower32.github.io/Restaurant-Framework/" },
   { id: "creator", name: "Creator Portfolio", tagline: "Models & influencers", url: "https://joshpower32.github.io/Creator-Portfolio-Framework/",
-    desc: "Photo & video gallery, social media links, product shop, and exclusive membership tiers — for models, creators, influencers, and photographers.",
+    desc: "Image & video gallery, social media links, product shop, and exclusive membership tiers — for models, creators, and influencers.",
     tags: ["Gallery", "Video", "Shop", "Socials"], preview: "https://joshpower32.github.io/Creator-Portfolio-Framework/" },
   { id: "barbershop", name: "Barbershop", tagline: "Booking & services", url: "https://joshpower32.github.io/Barbershop-Framework/",
     desc: "Gallery, barber profiles, online booking, and services — for barbershops, salons, and grooming professionals.",
@@ -79,8 +70,6 @@ const PACKAGES = [
 
 /* ---------- Add-ons (id + priceNum added for cart) ---------- */
 const ADDONS = [
-  { id: "addon-photo",  name: "Custom photo session",      price: "$199",  priceNum: 199, stripeLink: "https://buy.stripe.com/9B63cx0KHfjf7w0b9L9oc04" },
-  { id: "addon-logo",   name: "Logo & brand kit",          price: "$149",  priceNum: 149, stripeLink: "https://buy.stripe.com/4gMeVf3WT6MJg2w4Ln9oc05" },
   { id: "addon-page",   name: "Extra page / section",      price: "$99",   priceNum: 99,  stripeLink: "https://buy.stripe.com/dRm14pdxtgnj5nS3Hj9oc06" },
   { id: "addon-copy",   name: "Copywriting (per page)",    price: "$69",   priceNum: 69,  stripeLink: "https://buy.stripe.com/6oU00ldxt7QN9E81zb9oc07" },
   { id: "addon-domain", name: "Domain setup (1st yr incl.)",price: "$39",  priceNum: 39,  stripeLink: "https://buy.stripe.com/eVqfZjeBxc736rW0v79oc08" },
@@ -97,39 +86,7 @@ const CARE = [
     features: ["Everything in Basic", "1 hour of content updates / month", "Monthly analytics snapshot", "Priority support"] },
   { id: "pro", name: "Care Pro", price: 99,
     stripeLink: "https://buy.stripe.com/fZu6oJ8d9gnj9E8cdP9oc0c",
-    features: ["Everything in Plus", "Store / listing management", "Quarterly photo refresh", "Ongoing SEO & speed tuning"] },
-];
-
-/* ---------- Photography (priceNum added for cart) ---------- */
-const PHOTO = [
-  { id: "realestate", name: "Real estate photos",    price: "$199", priceNum: 199, unit: "/ property",
-    stripeLink: "https://buy.stripe.com/dRm14p50Xb2Z9E891D9oc0e",
-    desc: "Up to 25 edited photos, next-day delivery. Perfect for agents and rentals.", query: "real estate interior bright" },
-  { id: "business",   name: "Business & product",    price: "$249", priceNum: 249, unit: "half-day",
-    stripeLink: "https://buy.stripe.com/28E6oJ0KH2wtg2w0v79oc0f",
-    desc: "On-site shoot, ~30 edited photos of your space, team, or products.", query: "product photography" },
-  { id: "portrait",   name: "Portraits & headshots", price: "$149", priceNum: 149, unit: "session",
-    stripeLink: "https://buy.stripe.com/eVq14p795fjfbMg3Hj9oc0g",
-    desc: "30-minute session, 5 professionally edited images. Great for LinkedIn.", query: "professional headshot portrait" },
-  { id: "event",      name: "Event coverage",        price: "$99",  priceNum: 99,  unit: "/ hour",
-    stripeLink: "https://buy.stripe.com/9B65kFgJF4EB8A4cdP9oc0h",
-    desc: "Openings, parties, and community events. 2-hour minimum.", query: "event photography party" },
-];
-
-/* ---------- Marketing & branding (priceNum added for cart) ----------
-   The same treatment as PowerStudio's own logo, cards, and lockscreen kit,
-   for clients. No Stripe links yet: falls back to the deposit checkout. */
-const MARKETING = [
-  { id: "logo",    name: "Logo & brand kit",       price: "$149", priceNum: 149, unit: "one-time",
-    desc: "Custom logo, colour palette, and font pairing — files sized for web, print, and social.", query: "logo design sketch" },
-  { id: "cards",   name: "Business cards",         price: "$79",  priceNum: 79,  unit: "design",
-    desc: "Double-sided card design with print-ready files, plus a digital card for your phone.", query: "business card design" },
-  { id: "social",  name: "Social media kit",       price: "$129", priceNum: 129, unit: "one-time",
-    desc: "Facebook, Instagram, and Google Business profile + cover graphics and 6 post templates.", query: "social media marketing phone" },
-  { id: "signs",   name: "Yard signs & decals",    price: "$89",  priceNum: 89,  unit: "design",
-    desc: "Lawn sign, vehicle magnet, or decal design — print-ready for any local print shop.", query: "yard sign design print" },
-  { id: "brandbundle", name: "Brand starter bundle", price: "$299", priceNum: 299, unit: "save ~$60", featured: true,
-    desc: "Logo & brand kit + business cards + social media kit. Everything a new business needs to look established.", query: "branding stationery mockup" },
+    features: ["Everything in Plus", "Store / listing management", "Quarterly content refresh", "Ongoing SEO & speed tuning"] },
 ];
 
 /* =====================================================================
@@ -148,66 +105,21 @@ function gradientSVG(seed = 0) {
     <circle cx="250" cy="56" r="30" fill="hsl(42,60%,55%)" opacity=".5"/></svg>`;
 }
 
-/* ---------- Demo photos: pinned Pexels shots, keyed by `query` ----------
-   Direct image URLs load with the page — no API call, no key, no pop-in.
-   To change a photo: browse pexels.com, copy the image address, paste here. */
-const PEXELS_PHOTOS = {
-  "photographer camera": { u: "https://images.pexels.com/photos/6182/man-hands-photographer-cameras.jpg", p: "Karolina Grabowska" },
-  "real estate house keys": { u: "https://images.pexels.com/photos/34134899/pexels-photo-34134899.jpeg", p: "Jakub Zerdzicki" },
-  "flower shop bouquet": { u: "https://images.pexels.com/photos/35855712/pexels-photo-35855712.jpeg", p: "ilayda 0700" },
-  "home renovation construction": { u: "https://images.pexels.com/photos/36035073/pexels-photo-36035073.jpeg", p: "Valentin Ivantsov" },
-  "creative workspace desk": { u: "https://images.pexels.com/photos/6925033/pexels-photo-6925033.jpeg", p: "Pavel Danilyuk" },
-  "car dealership cars": { u: "https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg", p: "Pixabay" },
-  "real estate interior bright": { u: "https://images.pexels.com/photos/10267196/pexels-photo-10267196.jpeg", p: "Gustavo Galeano Maz" },
-  "product photography": { u: "https://images.pexels.com/photos/30408335/pexels-photo-30408335.jpeg", p: "Ahimsa -  OM" },
-  "professional headshot portrait": { u: "https://images.pexels.com/photos/33605541/pexels-photo-33605541.jpeg", p: "Tochukwu  Ekeh" },
-  "event photography party": { u: "https://images.pexels.com/photos/15864911/pexels-photo-15864911.jpeg", p: "Danik Prihodko" },
-  "photographer with laptop portrait": { u: "https://images.pexels.com/photos/35933268/pexels-photo-35933268.jpeg", p: "Aidem Studios" },
-  "logo design sketch": { u: "https://images.pexels.com/photos/2324808/pexels-photo-2324808.jpeg", p: "Kelvin Valerio" },
-  "business card design": { u: "https://images.pexels.com/photos/5706020/pexels-photo-5706020.jpeg", p: "Kaboompics.com" },
-  "social media marketing phone": { u: "https://images.pexels.com/photos/6956303/pexels-photo-6956303.jpeg", p: "Eva Bronzini" },
-  "yard sign design print": { u: "https://images.pexels.com/photos/5650026/pexels-photo-5650026.jpeg", p: "Kaboompics.com" },
-  "branding stationery mockup": { u: "https://images.pexels.com/photos/8970685/pexels-photo-8970685.jpeg", p: "Ann Poan" },
-};
-// Size an image via Pexels CDN params (w = target width in px)
-const px = (u, w) => `${u}?auto=compress&cs=tinysrgb&w=${w}`;
-
-function media(item, seed, alt) {
-  const ph = PEXELS_PHOTOS[item.query];
-  if (ph) return `<img src="${esc(px(ph.u, 640))}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML = gradientSVG(${seed})">`;
-  return gradientSVG(seed);
-}
-
-/* =====================================================================
-   Founding-client offer
-   ===================================================================== */
-function foundingSpotsLeft() {
-  const f = CONFIG.founding;
-  return f && f.enabled ? Math.max(0, f.spots - (f.spotsTaken || 0)) : 0;
-}
-const foundingActive = () => foundingSpotsLeft() > 0;
-
 /* =====================================================================
    Cart
    ===================================================================== */
-let cart = JSON.parse(localStorage.getItem("ps_cart") || "[]");
+// Drop anything saved in a visitor's cart that is no longer sold
+const RETIRED_IDS = ["addon-photo", "addon-logo"];
+let cart = JSON.parse(localStorage.getItem("ps_cart") || "[]")
+  .filter((i) => ["package", "addon", "care"].includes(i.type) && !RETIRED_IDS.includes(i.id));
 
 /* Single source of truth for cart math — used by the drawer totals, the
-   checkout button, and the deposit modal so the numbers never disagree.
-   Founding offer waives the package fee (needs package + care plan in the
-   cart) and replaces the $50 web+photo bundle discount. */
+   checkout button, and the deposit modal so the numbers never disagree. */
 function cartPricing() {
-  const pkg = cart.find((i) => i.type === "package");
   const careItem = cart.find((i) => i.type === "care");
   const nonCare = cart.filter((i) => i.type !== "care");
-  const subtotal = nonCare.reduce((s, i) => s + (i.price || 0), 0);
-  const hasPhoto = cart.some((i) => i.type === "photo");
-  const foundingApplied = foundingActive() && !!pkg && !!careItem;
-  const foundingEligible = foundingActive() && !!pkg && !careItem;
-  const foundingWaiver = foundingApplied ? (pkg.price || 0) : 0;
-  const bundleDiscount = (!foundingApplied && pkg && hasPhoto) ? 50 : 0;
-  const projectTotal = Math.max(0, subtotal - foundingWaiver - bundleDiscount);
-  return { pkg, careItem, nonCare, subtotal, hasPhoto, foundingApplied, foundingEligible, foundingWaiver, bundleDiscount, projectTotal };
+  const projectTotal = nonCare.reduce((s, i) => s + (i.price || 0), 0);
+  return { careItem, nonCare, projectTotal };
 }
 
 function saveCart() {
@@ -309,23 +221,11 @@ function renderCartItems() {
   list.querySelectorAll("[data-remove]").forEach((btn) =>
     btn.addEventListener("click", () => removeFromCart(btn.dataset.remove)));
 
-  const { nonCare, careItem, subtotal, foundingApplied, foundingEligible, foundingWaiver, bundleDiscount, projectTotal } = cartPricing();
+  const { nonCare, careItem, projectTotal } = cartPricing();
 
   const totalsEl = $("cartTotals");
   if (totalsEl) {
     let html = "";
-    if (nonCare.length > 0) {
-      html += `<div class="cart-total-row"><span>Subtotal</span><span>${money(subtotal)}</span></div>`;
-    }
-    if (foundingApplied) {
-      html += `<div class="cart-total-row cart-discount-row"><span>◆ Founding offer <small>(package fee waived)</small></span><span>−${money(foundingWaiver)}</span></div>`;
-    }
-    if (foundingEligible) {
-      html += `<div class="cart-hint-row">◆ Add any care plan to claim the <a href="#founding">founding offer</a> — your package fee gets waived</div>`;
-    }
-    if (bundleDiscount) {
-      html += `<div class="cart-total-row cart-discount-row"><span>◆ Bundle discount <small>(web + photo)</small></span><span>−$${bundleDiscount}</span></div>`;
-    }
     if (careItem) {
       html += `<div class="cart-total-row cart-care-row"><span>${esc(careItem.name)} <em style="font-size:.76rem;color:var(--muted);font-style:normal">(monthly)</em></span><span>${money(careItem.price)}<small style="font-size:.72rem;color:var(--muted)">/mo</small></span></div>`;
     }
@@ -333,8 +233,6 @@ function renderCartItems() {
       html += `<div class="cart-grand-total"><span>Total</span><span>${money(projectTotal)}</span></div>`;
     }
     totalsEl.innerHTML = html;
-    const hintLink = totalsEl.querySelector(".cart-hint-row a");
-    if (hintLink) hintLink.addEventListener("click", closeCartDrawer);
   }
 
   updateCheckoutButton();
@@ -346,22 +244,15 @@ function updateCheckoutButton() {
   if (!btn) return;
 
   const hasPackage = cart.some((i) => i.type === "package");
-  const hasPhoto = cart.some((i) => i.type === "photo");
   const hasCare = cart.some((i) => i.type === "care");
   const hasAddon = cart.some((i) => i.type === "addon");
-  const onlyCare = hasCare && !hasPackage && !hasPhoto && !hasAddon;
+  const onlyCare = hasCare && !hasPackage && !hasAddon;
 
-  if (hasPackage || hasPhoto) {
-    const { foundingApplied, bundleDiscount, projectTotal } = cartPricing();
+  if (hasPackage) {
+    const { projectTotal } = cartPricing();
     btn.textContent = `Reserve — pay ${money(CONFIG.deposit)} deposit`;
     btn.dataset.mode = "deposit";
-    if (note) {
-      note.textContent = foundingApplied && projectTotal === 0
-        ? `Founding offer applied — the ${money(CONFIG.deposit)} deposit is your entire build cost`
-        : foundingApplied
-          ? `Founding offer applied — ${money(CONFIG.deposit)} deposit goes toward your ${money(projectTotal)} balance (package fee waived)`
-          : `${money(CONFIG.deposit)} deposit applied to your ${money(projectTotal)} total${bundleDiscount ? ` (incl. $${bundleDiscount} bundle saving)` : ""}`;
-    }
+    if (note) note.textContent = `${money(CONFIG.deposit)} deposit applied to your ${money(projectTotal)} total`;
   } else if (onlyCare) {
     const careItem = cart.find((i) => i.type === "care");
     btn.textContent = `Subscribe to ${careItem.name} →`;
@@ -370,7 +261,7 @@ function updateCheckoutButton() {
   } else {
     btn.textContent = "Book a free consult";
     btn.dataset.mode = "consult";
-    if (note) note.textContent = "Add a package or photo session to get a price";
+    if (note) note.textContent = "Add a website package to get a price";
   }
 }
 
@@ -389,10 +280,7 @@ function handleCartCheckout() {
 }
 
 function openCartDepositModal() {
-  const { pkg, nonCare, hasPhoto, foundingApplied, foundingWaiver, bundleDiscount, projectTotal } = cartPricing();
-  const hasBundle = bundleDiscount > 0;
-  const discount = bundleDiscount;
-  const isPhotoOnly = !pkg && hasPhoto;
+  const { nonCare, projectTotal } = cartPricing();
 
   const itemRows = cart.map((i) => {
     const isCare = i.type === "care";
@@ -402,21 +290,9 @@ function openCartDepositModal() {
     </div>`;
   }).join("");
 
-  const bundleRow = hasBundle
-    ? `<div class="co-line co-discount-line"><span>◆ Bundle discount <small>(web + photo · travel incl.)</small></span><span class="co-discount-amt">−$${discount}</span></div>`
-    : "";
-
-  const foundingRow = foundingApplied
-    ? `<div class="co-line co-discount-line"><span>◆ Founding client offer <small>(package fee waived)</small></span><span class="co-discount-amt">−${money(foundingWaiver)}</span></div>`
-    : "";
-
-  const foundingNote = foundingApplied
-    ? ` <b>Founding offer applied:</b> your package fee is waived — you cover the deposit, your domain at cost (~$20/yr), and your care plan monthly (3-month minimum, then cancel anytime). All I ask is an honest Google review once your site is live.`
-    : "";
-
   $("checkoutBody").innerHTML = `
     <div class="co-head">
-      <h3>${isPhotoOnly ? "Book your session" : "Reserve your project"}</h3>
+      <h3>Reserve your project</h3>
       <p class="muted">Pay a small deposit to lock in your spot — it's fully credited to your total. I'll confirm next steps within 1–2 business days.</p>
     </div>
     <div class="co-contact-row">
@@ -425,15 +301,13 @@ function openCartDepositModal() {
     </div>
     <div class="co-sum">
       ${itemRows}
-      ${foundingRow}
-      ${bundleRow}
       ${nonCare.length > 0 ? `<div class="co-line co-total"><span>Project total</span><b>${money(projectTotal)}</b></div>` : ""}
       <div class="co-line co-total"><span>Pay now to reserve</span><b class="co-deposit-b">${money(CONFIG.deposit)}</b></div>
     </div>
     <div class="co-pay">
       <button class="btn btn-primary btn-block" id="coPayBtn">Pay ${money(CONFIG.deposit)} deposit →</button>
     </div>
-    <p class="co-note" id="coNote">Your order summary is emailed to us the moment you click — so I know exactly what you want before your deposit lands. Deposit credited to your total.${foundingNote} No HST. Stripe-secured. <a href="#policies" id="coPolicies">Refund policy</a>.</p>
+    <p class="co-note" id="coNote">Your order summary is emailed to us the moment you click — so I know exactly what you want before your deposit lands. Deposit credited to your total. No HST. Stripe-secured. <a href="#policies" id="coPolicies">Refund policy</a>.</p>
     <p class="co-or">Not ready? <a href="#contact" id="coConsult">Book a free 15-min consult instead →</a></p>`;
 
   $("coPayBtn").addEventListener("click", async () => {
@@ -456,17 +330,13 @@ function openCartDepositModal() {
       const note = i.type === "care" ? " (subscription — billed separately after launch)" : "";
       return `  • ${i.typeLabel}: ${i.name} — ${i.priceDisplay}${suffix}${note}`;
     }).join("\n");
-    const discountLine = hasBundle ? `\n  🎉 Bundle discount (web + photo, travel within Hamilton incl.) — −$50` : "";
-    const foundingEmailLine = foundingApplied
-      ? `\n  ⭐ FOUNDING CLIENT OFFER — package fee waived (−${money(foundingWaiver)}). Invoice only the domain at cost + their care plan (3-month minimum). Ask for a Google review + referral at launch, then bump CONFIG.founding.spotsTaken.`
-      : "";
     const balanceLine = nonCare.length > 0
       ? `\nBalance to invoice after deposit: ${money(Math.max(0, projectTotal - CONFIG.deposit))}`
       : "";
     const emailBody =
       `New $${CONFIG.deposit} booking deposit incoming via Stripe.\n\n` +
       `Customer: ${nameVal}\nEmail: ${emailVal}\n\n` +
-      `Order summary:\n${cartLines}${foundingEmailLine}${discountLine}\n` +
+      `Order summary:\n${cartLines}\n` +
       `${nonCare.length > 0 ? `\nProject total (excl. care plan): ${money(projectTotal)}` : ""}` +
       `\nDeposit paid via Stripe: ${money(CONFIG.deposit)}` +
       `${balanceLine}\n\n` +
@@ -518,7 +388,7 @@ function renderWork() {
       ? `<iframe src="${esc(p.preview)}" title="${esc(p.name)} live preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>`
       : p.image
         ? `<img src="${esc(p.image)}" alt="Live preview of the ${esc(p.name)} demo site" loading="lazy">`
-        : media(p, i + 1, p.name);
+        : gradientSVG(i + 1);
     return `
     <a class="work-card" href="${esc(p.url)}" target="_blank" rel="noopener">
       <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">${esc(host)}</span></div>
@@ -623,100 +493,9 @@ function renderCare() {
 }
 
 /* =====================================================================
-   Render: photography
-   ===================================================================== */
-function renderPhoto() {
-  $("photoGrid").innerHTML = PHOTO.map((p, i) => `
-    <div class="photo-card">
-      <div class="photo-media" data-k="photo${p.id}">${media(p, i + 1, p.name)}</div>
-      <div class="photo-body">
-        <h3>${esc(p.name)}</h3>
-        <p>${esc(p.desc)}</p>
-        <span class="photo-price">${esc(p.price)} <small style="font-size:.7rem;color:var(--muted)">${esc(p.unit)}</small></span>
-        <button class="btn btn-ghost btn-sm btn-block" data-photo="${p.id}">Add to cart</button>
-      </div>
-    </div>`).join("");
-
-  $("photoGrid").querySelectorAll("[data-photo]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const p = PHOTO.find((x) => x.id === b.dataset.photo);
-      if (!p) return;
-      addToCart({
-        id: "photo-" + p.id,
-        type: "photo",
-        typeLabel: "Photography",
-        name: p.name,
-        price: p.priceNum,
-        priceDisplay: p.price,
-        priceSuffix: p.unit,
-        stripeLink: p.stripeLink,
-      });
-    }));
-}
-
-/* =====================================================================
-   Render: marketing & branding
-   ===================================================================== */
-function renderMarketing() {
-  $("marketingGrid").innerHTML = MARKETING.map((m, i) => `
-    <div class="photo-card${m.featured ? " featured" : ""}">
-      <div class="photo-media" data-k="mkt${m.id}">${media(m, i + 6, m.name)}</div>
-      <div class="photo-body">
-        <h3>${esc(m.name)}${m.featured ? ' <span style="font-size:.65rem;color:var(--gold,#c9a227);letter-spacing:.08em;text-transform:uppercase;">◆ Best value</span>' : ""}</h3>
-        <p>${esc(m.desc)}</p>
-        <span class="photo-price">${esc(m.price)} <small style="font-size:.7rem;color:var(--muted)">${esc(m.unit)}</small></span>
-        <button class="btn btn-ghost btn-sm btn-block" data-marketing="${m.id}">Add to cart</button>
-      </div>
-    </div>`).join("");
-
-  $("marketingGrid").querySelectorAll("[data-marketing]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const m = MARKETING.find((x) => x.id === b.dataset.marketing);
-      if (!m) return;
-      addToCart({
-        id: "marketing-" + m.id,
-        type: "marketing",
-        typeLabel: "Branding",
-        name: m.name,
-        price: m.priceNum,
-        priceDisplay: m.price,
-        priceSuffix: m.unit,
-      });
-    }));
-}
-
-/* =====================================================================
-   Checkout / deposit modal (kept for cart and legacy single-item flow)
+   Checkout / deposit modal
    ===================================================================== */
 const modal = $("checkoutModal");
-function openCheckout(item) {
-  if (!item) return;
-  const isPhoto = !!item.isPhoto;
-  $("checkoutBody").innerHTML = `
-    <div class="co-head"><h3>${isPhoto ? "Book" : "Reserve"}: ${esc(item.name)}</h3>
-      <p class="muted">${isPhoto
-        ? "Pay a small deposit to request your session. I'll confirm a date that works for both of us by email — and the deposit comes off your total."
-        : "Pay a small deposit to book your spot — it's applied to your total."}</p></div>
-    <div class="co-sum">
-      <div class="co-line"><span>${esc(item.name)}</span><span>${esc(item.priceLabel)}</span></div>
-      <div class="co-line"><span>Booking deposit (applied to total)</span><span>${money(CONFIG.deposit)}</span></div>
-      <div class="co-line co-total"><span>Pay now to ${isPhoto ? "request your session" : "reserve"}</span><b>${money(CONFIG.deposit)}</b></div>
-    </div>
-    <div class="co-pay">
-      <a class="btn btn-primary btn-block" href="${esc(item.stripeLink || CONFIG.stripeLink)}" target="_blank" rel="noopener">Pay Now</a>
-    </div>
-    <p class="co-note">${isPhoto
-      ? "After your deposit I'll reach out to lock in a date. "
-      : "Balance invoiced as the project progresses. The deposit reserves your spot and is fully credited to your total. "}Prices in CAD — no HST charged (small supplier). Payments are processed securely by Stripe. See <a href="#policies" id="coPolicies">deposits, taxes &amp; refunds</a>.</p>
-    <p class="co-or">Not ready? <a href="#contact" id="coConsult">${isPhoto ? "Ask a question first →" : "Book a free consult instead →"}</a></p>`;
-  $("coConsult").addEventListener("click", () => {
-    closeCheckout();
-    $("contactPackage").value = isPhoto ? "Photography only" : item.name;
-    $("contact").scrollIntoView({ behavior: "smooth" });
-  });
-  $("coPolicies").addEventListener("click", closeCheckout);
-  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
-}
 function closeCheckout() { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
 $("checkoutClose").addEventListener("click", closeCheckout);
 modal.addEventListener("click", (e) => { if (e.target === modal) closeCheckout(); });
@@ -816,22 +595,6 @@ renderWork();
 renderPackages();
 renderAddons();
 renderCare();
-renderPhoto();
-renderMarketing();
 updateCartCount();
 renderCartItems();
-(() => {
-  const ph = PEXELS_PHOTOS[CONFIG.aboutPortraitQuery];
-  const url = CONFIG.aboutPortraitImage || (ph ? px(ph.u, 800) : null);
-  if (url) $("aboutPortrait").style.backgroundImage = `url("${url}")`;
-})();
-(() => {
-  // Founding offer: reveal the promo bar + section while spots remain
-  if (!foundingActive()) return;
-  const left = foundingSpotsLeft();
-  document.querySelectorAll("[data-founding-total]").forEach((el) => (el.textContent = CONFIG.founding.spots));
-  $("foundingBarSpots").textContent = `${left} of ${CONFIG.founding.spots} spots left.`;
-  $("foundingSpotsLeft").textContent = `Only ${left} of ${CONFIG.founding.spots} founding spots left.`;
-  $("foundingBar").hidden = false;
-  $("founding").hidden = false;
-})();
+if (CONFIG.aboutPortraitImage) $("aboutPortrait").style.backgroundImage = `url("${CONFIG.aboutPortraitImage}")`;
