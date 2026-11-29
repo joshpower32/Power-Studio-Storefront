@@ -447,6 +447,10 @@ em { color: var(--brand); font-style: italic; }
 .co-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 4px; }
 .co-contact-row .field { margin-bottom: 0; }
 .co-contact-row label { font-size: .8rem; }
+.co-agree { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; margin-bottom: 8px; cursor: pointer; }
+.co-agree input { margin-top: 4px; flex: none; }
+.co-terms { font-size: .8rem; color: var(--muted); margin-bottom: 14px; }
+.co-terms summary { cursor: pointer; color: var(--brand); }
 .pay-eyebrow { margin: 0 0 6px; font-size: .75rem; letter-spacing: .1em; color: var(--muted); }
 .pay-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); margin: 18px 0; padding: 0 16px; }
 .pay-amount { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0; }

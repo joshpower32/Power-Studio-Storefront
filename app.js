@@ -324,15 +324,19 @@ function openOrderModal() {
         ${isProject ? `<div class="co-line co-total"><span>Project total</span><b>${money(projectTotal)}</b></div>` : ""}
         <div class="co-line co-total"><span>Due now</span><b class="co-deposit-b">${money(dueNow)}</b></div>
       </div>
+      ${isProject ? `<label class="co-agree"><input type="checkbox" id="coAgree" required>
+        <span>I understand the ${money(CONFIG.deposit)} deposit is non-refundable and agree to the deposit and refund policy below.</span></label>
+      <details class="co-terms"><summary>Read the deposit and refund policy</summary>${document.querySelector("#policies .policy-card p").innerHTML}</details>` : ""}
       <div class="co-pay"><button class="btn btn-primary btn-block" id="coPayBtn" type="submit">Continue to payment →</button></div>
     </form>
-    <p class="co-note" id="coNote" role="status">No HST. <a href="#policies" class="coPolicies">Refund policy</a>.</p>`;
+    <p class="co-note" id="coNote" role="status">No HST.${isProject ? "" : ` <a href="#policies" class="coPolicies">Refund policy</a>.`}</p>`;
 
   $("coForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = $("coName").value.trim();
     const email = $("coEmail").value.trim();
     if (!name) { $("coName").focus(); toast("Please enter your name."); return; }
+    if (isProject && !$("coAgree").checked) { $("coAgree").focus(); toast("Please accept the deposit policy."); return; }
 
     const btn = $("coPayBtn");
     btn.disabled = true;
@@ -341,7 +345,8 @@ function openOrderModal() {
     const lines = cart.map((i) => `  • ${i.name} — ${i.priceDisplay}${i.priceSuffix ? " " + i.priceSuffix : ""}`).join("\n");
     const summary = `Order ${orderNumber}\nCustomer: ${name}\nEmail: ${email}\n\n${lines}\n\n` +
       (isProject ? `Project total: ${money(projectTotal)}\n` : "") +
-      `Due now through Stripe: ${money(dueNow)} (not yet verified)`;
+      `Due now through Stripe: ${money(dueNow)} (not yet verified)` +
+      (isProject ? `\nCustomer accepted the non-refundable deposit policy on ${new Date().toLocaleString("en-CA")}` : "");
 
     if (!(await sendOrder({ orderNumber, name, email }, summary))) {
       btn.disabled = false;
@@ -353,7 +358,7 @@ function openOrderModal() {
     showPaymentStep({ orderNumber, email, dueNow, isProject, payLink });
   });
 
-  $("checkoutBody").querySelector(".coPolicies").addEventListener("click", closeCheckout);
+  $("checkoutBody").querySelector(".coPolicies")?.addEventListener("click", closeCheckout);
   openModal();
 }
 
