@@ -13,7 +13,7 @@ All content lives in arrays at the top of `app.js`:
 
 | Array | Controls |
 |-------|----------|
-| `PORTFOLIO` | The demo "websites I can build" cards. **Add a framework = add one entry** (name, url, desc, tags, preview URL). |
+| `PORTFOLIO` | The demo "websites I can build" cards. **Add a framework = add one entry** (name, url, desc, tags, preview image). |
 | `PACKAGES` | The website package (name, price, features). |
 | `ADDONS` | The add-on price list. |
 | `CARE` | Monthly care plans. |
