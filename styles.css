@@ -2,7 +2,7 @@
    Power Studio — Freelancer storefront
    ---------------------------------------------------------------------
    Joshua's own sales site: showcases the framework demos, sells web
-   packages, and takes deposits. Dark + gold premium theme.
+   packages, and takes orders. Dark + gold premium theme.
    Content (demos, packages, care plans, add-ons) is
    data-driven from arrays in app.js — add a framework by adding an entry.
    ===================================================================== */
@@ -120,6 +120,7 @@ em { color: var(--brand); font-style: italic; }
 .section-alt .package { background: var(--surface-2); }
 .package.featured { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset; }
 .package-tag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--brand); color: #14110a; font-size: .72rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
+.package-grid .package:only-child { width: 100%; max-width: 460px; justify-self: center; }
 .package h3 { font-size: 1.3rem; margin: 0 0 4px; }
 .package .pkg-for { color: var(--muted); font-size: .88rem; min-height: 2.6em; }
 .package .price { font-family: var(--font-head); font-size: 2.4rem; color: var(--brand); margin: 12px 0 2px; }
@@ -183,7 +184,7 @@ em { color: var(--brand); font-style: italic; }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px; align-items: center; }
-.about-portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--brand-soft); border: 3px solid rgb(225, 199, 54); box-shadow: var(--shadow-md); background-size: cover; background-position: center; overflow: hidden; }
+.about-portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--brand-soft); border: 3px solid rgb(225, 199, 54); box-shadow: var(--shadow-md); background-size: 125%; background-position: 100% 15%; overflow: hidden; }
 .about-copy h2 { font-size: 2.3rem; margin: 0 0 .6rem; }
 .about-copy p { color: #cbc9c2; margin: 0 0 1rem; }
 .about-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -454,6 +455,11 @@ em { color: var(--brand); font-style: italic; }
 .co-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 4px; }
 .co-contact-row .field { margin-bottom: 0; }
 .co-contact-row label { font-size: .8rem; }
+.pay-eyebrow { margin: 0 0 6px; font-size: .75rem; letter-spacing: .1em; color: var(--muted); }
+.pay-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); margin: 18px 0; padding: 0 16px; }
+.pay-amount { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0; }
+.pay-amount b { color: var(--brand); font-family: var(--font-head); font-size: 1.7rem; }
+.pay-amount small { font-size: .8rem; color: var(--muted); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
@@ -468,7 +474,7 @@ em { color: var(--brand); font-style: italic; }
     .process-steps { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
     .compare-grid { grid-template-columns: 1fr; }
-    .about-portrait { max-width: 320px; order: -1; }
+    .about-portrait { width: 100%; max-width: 320px; justify-self: center; order: -1; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
 }
 @media (max-width: 480px) {

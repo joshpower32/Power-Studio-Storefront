@@ -3,32 +3,32 @@
    ---------------------------------------------------------------------
    Everything sellable is data-driven below. To ADD A NEW FRAMEWORK demo,
    add one entry to PORTFOLIO. To change pricing, edit PACKAGES / CARE /
-   ADDONS. To take real payments, drop your Stripe Payment Link /
-   PayPal.Me / e-transfer email into CONFIG.
+   ADDONS. Payments use Stripe Payment Links: the deposit link is in
+   CONFIG, and each care plan can have its own stripeLink.
    ===================================================================== */
 
 const CONFIG = {
   web3formsKey: "118e9a29-bf8e-4f4b-b262-09ea5a1de6af",
   deposit: 99,
-  // This Stripe link should be your $99 booking-deposit product in Stripe.
-  stripeLink: "https://buy.stripe.com/fZucN7dxt5IF17CcdP9oc00",
+  // Stripe Payment Link for the $99 website deposit
+  stripeDepositLink: "https://buy.stripe.com/6oUfZj9hd5IF03y5Pr9oc0j",
   aboutPortraitImage: "assets/joshua-portrait.jpg",
 };
 
 /* ---------- Framework demos ---------- */
 const PORTFOLIO = [
-  { id: "fitness", name: "Fitness Studio", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Fitness-Studio-Framework/",
-    desc: "My premium tier: 3D animated hero, scroll effects, live class schedule, and membership tiers — for gyms, HIIT boxes, yoga studios, and trainers.",
-    tags: ["3D / Premium", "Schedule", "Memberships"], preview: "https://joshpower32.github.io/Fitness-Studio-Framework/" },
-  { id: "tattoo", name: "Tattoo Studio", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Tattoo-Studio-Framework/",
-    desc: "Premium tier: ink-dark 3D hero, a portfolio that filters by style, artist profiles, session rates, and a consult form that books work — for tattoo and piercing studios.",
-    tags: ["3D / Premium", "Portfolio", "Consults"], preview: "https://joshpower32.github.io/Tattoo-Studio-Framework/" },
-  { id: "medspa", name: "Medspa & Skin Clinic", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Med-Spa-Framework/",
-    desc: "Premium tier: silk-smooth 3D hero, a treatment finder that turns browsers into consult bookings, honest pricing, and memberships — for medspas, laser clinics, and injectors.",
-    tags: ["3D / Premium", "Treatment finder", "Memberships"], preview: "https://joshpower32.github.io/Med-Spa-Framework/" },
-  { id: "church", name: "Church & Community", tagline: "Premium 3D build", url: "https://joshpower32.github.io/Church-Framework/",
-    desc: "Premium tier: candlelit 3D hero, a ministry finder that helps visitors find their place, plan-a-visit form, and giving — for churches, charities, and community organizations.",
-    tags: ["3D / Premium", "Ministry finder", "Plan a visit"], preview: "https://joshpower32.github.io/Church-Framework/" },
+  { id: "fitness", name: "Fitness Studio", tagline: "3D build", url: "https://joshpower32.github.io/Fitness-Studio-Framework/",
+    desc: "3D animated hero, scroll effects, live class schedule, and membership tiers — for gyms, HIIT boxes, yoga studios, and trainers.",
+    tags: ["3D", "Schedule", "Memberships"], preview: "https://joshpower32.github.io/Fitness-Studio-Framework/" },
+  { id: "tattoo", name: "Tattoo Studio", tagline: "3D build", url: "https://joshpower32.github.io/Tattoo-Studio-Framework/",
+    desc: "Ink-dark 3D hero, a portfolio that filters by style, artist profiles, session rates, and a consult form that books work — for tattoo and piercing studios.",
+    tags: ["3D", "Portfolio", "Consults"], preview: "https://joshpower32.github.io/Tattoo-Studio-Framework/" },
+  { id: "medspa", name: "Medspa & Skin Clinic", tagline: "3D build", url: "https://joshpower32.github.io/Med-Spa-Framework/",
+    desc: "Silk-smooth 3D hero, a treatment finder that turns browsers into consult bookings, honest pricing, and memberships — for medspas, laser clinics, and injectors.",
+    tags: ["3D", "Treatment finder", "Memberships"], preview: "https://joshpower32.github.io/Med-Spa-Framework/" },
+  { id: "church", name: "Church & Community", tagline: "3D build", url: "https://joshpower32.github.io/Church-Framework/",
+    desc: "Candlelit 3D hero, a ministry finder that helps visitors find their place, plan-a-visit form, and giving — for churches, charities, and community organizations.",
+    tags: ["3D", "Ministry finder", "Plan a visit"], preview: "https://joshpower32.github.io/Church-Framework/" },
   { id: "realestate", name: "Real Estate Agent", tagline: "Agent site", url: "https://joshpower32.github.io/Real-Estate-Framework/",
     desc: "For real estate agents, salespeople, and interior decorators — property listings, mortgage calculator, and lead-capture forms that bring you buyer and seller leads.",
     tags: ["Listings", "Lead capture"], preview: "https://joshpower32.github.io/Real-Estate-Framework/" },
@@ -55,37 +55,28 @@ const PORTFOLIO = [
     tags: ["Inventory", "Calculator"], preview: "https://joshpower32.github.io/Car-Dealership-Framework/" },
 ];
 
-/* ---------- Website packages ---------- */
+/* ---------- Website package (one price for any demo) ---------- */
 const PACKAGES = [
-  { id: "starter", name: "Starter Site", price: 599, for: "Portfolios, landing pages, simple one-page business sites.",
-    stripeLink: "https://buy.stripe.com/7sYeVfctp4EBeYsfq19oc01",
-    features: ["Single-page, mobile-friendly site", "Personalised from a demo you like", "Contact form", "Free hosting setup", "1 round of revisions", "Live in about 1 week"] },
-  { id: "business", name: "Business Site", price: 1199, featured: true, for: "Contractors, agents, shops, restaurants — most local businesses.",
-    stripeLink: "https://buy.stripe.com/9B68wR50X2wtaIc4Ln9oc02",
-    features: ["Up to 5 sections / pages", "Custom design + your branding", "Gallery or listings", "Lead-capture forms", "Basic SEO setup", "2 rounds of revisions", "Live in about 2 weeks"] },
-  { id: "commerce", name: "Commerce / Premium", price: 2400, priceSuffix: "+", for: "Online stores, bookings, and the premium treatment — 3D heroes, agency-grade animation.",
-    stripeLink: "https://buy.stripe.com/8x2cN750Xb2Z03y2Df9oc03",
-    features: ["Everything in Business", "3D animated hero + premium motion pass", "E-commerce or dynamic data", "Online payments setup", "Booking / accounts (Firebase)", "Priority build", "3 rounds of revisions"] },
+  { id: "website", name: "Custom Website", price: 699, featured: true, for: "Any demo on this page, or your own idea — same price for every business.",
+    features: ["Built from any demo, including the 3D ones", "Up to 5 pages / sections", "Your branding, content, and colours", "Mobile-friendly and fast", "Contact / booking request form", "Basic SEO setup", "Free hosting setup", "2 rounds of revisions", "Live in about 2 weeks"] },
 ];
 
-/* ---------- Add-ons (id + priceNum added for cart) ---------- */
+/* ---------- Add-ons ---------- */
 const ADDONS = [
-  { id: "addon-page",   name: "Extra page / section",      price: "$99",   priceNum: 99,  stripeLink: "https://buy.stripe.com/dRm14pdxtgnj5nS3Hj9oc06" },
-  { id: "addon-copy",   name: "Copywriting (per page)",    price: "$69",   priceNum: 69,  stripeLink: "https://buy.stripe.com/6oU00ldxt7QN9E81zb9oc07" },
-  { id: "addon-domain", name: "Domain setup (1st yr incl.)",price: "$39",  priceNum: 39,  stripeLink: "https://buy.stripe.com/eVqfZjeBxc736rW0v79oc08" },
-  { id: "addon-rush",   name: "Rush delivery",             price: "+$200", priceNum: 200, stripeLink: "https://buy.stripe.com/00w8wR6515IF3fKelX9oc09" },
+  { id: "addon-page",   name: "Extra page / section", price: 99 },
+  { id: "addon-copy",   name: "Copywriting (1 page)", price: 69 },
+  { id: "addon-domain", name: "Domain registration & setup help", price: 39 },
+  { id: "addon-stripe", name: "Stripe payment links setup (up to 5)", price: 79 },
+  { id: "addon-rush",   name: "Rush delivery",        price: 150 },
 ];
 
 /* ---------- Care plans ---------- */
 const CARE = [
-  { id: "basic", name: "Care Basic", price: 29,
-    stripeLink: "https://buy.stripe.com/9B6aEZ3WT4EB8A4a5H9oc0a",
+  { id: "basic", name: "Care Basic", price: 29, stripeLink: "",
     features: ["Hosting & domain management", "Security & software updates", "Up to 30 min of edits / month", "Email support"] },
-  { id: "plus", name: "Care Plus", price: 59, featured: true,
-    stripeLink: "https://buy.stripe.com/3cI00l0KHdb74jO7Xz9oc0b",
+  { id: "plus", name: "Care Plus", price: 59, featured: true, stripeLink: "",
     features: ["Everything in Basic", "1 hour of content updates / month", "Monthly analytics snapshot", "Priority support"] },
-  { id: "pro", name: "Care Pro", price: 99,
-    stripeLink: "https://buy.stripe.com/fZu6oJ8d9gnj9E8cdP9oc0c",
+  { id: "pro", name: "Care Pro", price: 99, stripeLink: "",
     features: ["Everything in Plus", "Store / listing management", "Quarterly content refresh", "Ongoing SEO & speed tuning"] },
 ];
 
@@ -108,10 +99,14 @@ function gradientSVG(seed = 0) {
 /* =====================================================================
    Cart
    ===================================================================== */
-// Drop anything saved in a visitor's cart that is no longer sold
-const RETIRED_IDS = ["addon-photo", "addon-logo"];
+// Keep only saved items that are still sold at the same price
+const CURRENT = new Map([
+  ...PACKAGES.map((p) => ["pkg-" + p.id, p.price]),
+  ...ADDONS.map((a) => [a.id, a.price]),
+  ...CARE.map((c) => ["care-" + c.id, c.price]),
+]);
 let cart = JSON.parse(localStorage.getItem("ps_cart") || "[]")
-  .filter((i) => ["package", "addon", "care"].includes(i.type) && !RETIRED_IDS.includes(i.id));
+  .filter((i) => CURRENT.get(i.id) === i.price);
 
 /* Single source of truth for cart math — used by the drawer totals, the
    checkout button, and the deposit modal so the numbers never disagree. */
@@ -238,144 +233,149 @@ function renderCartItems() {
   updateCheckoutButton();
 }
 
+/* The monthly link for a care plan in the cart ("" until one is added in CARE) */
+const careLink = (item) => CARE.find((c) => "care-" + c.id === item?.id)?.stripeLink || "";
+
 function updateCheckoutButton() {
   const btn = $("cartCheckoutBtn");
   const note = $("cartCheckoutNote");
   if (!btn) return;
 
-  const hasPackage = cart.some((i) => i.type === "package");
-  const hasCare = cart.some((i) => i.type === "care");
-  const hasAddon = cart.some((i) => i.type === "addon");
-  const onlyCare = hasCare && !hasPackage && !hasAddon;
-
-  if (hasPackage) {
+  if (cart.some((i) => i.type === "package")) {
     const { projectTotal } = cartPricing();
-    btn.textContent = `Reserve — pay ${money(CONFIG.deposit)} deposit`;
-    btn.dataset.mode = "deposit";
+    btn.textContent = `Checkout — ${money(CONFIG.deposit)} deposit`;
+    btn.dataset.mode = "order";
     if (note) note.textContent = `${money(CONFIG.deposit)} deposit applied to your ${money(projectTotal)} total`;
-  } else if (onlyCare) {
-    const careItem = cart.find((i) => i.type === "care");
-    btn.textContent = `Subscribe to ${careItem.name} →`;
-    btn.dataset.mode = "care";
-    if (note) note.textContent = "Billed monthly · cancel anytime";
+  } else if (cart.length === 1 && careLink(cart[0])) {
+    btn.textContent = `Checkout — ${money(cart[0].price)} / month`;
+    btn.dataset.mode = "order";
+    if (note) note.textContent = "Billed monthly through Stripe · cancel anytime";
   } else {
-    btn.textContent = "Book a free consult";
-    btn.dataset.mode = "consult";
-    if (note) note.textContent = "Add a website package to get a price";
+    btn.textContent = "Send an enquiry";
+    btn.dataset.mode = "enquiry";
+    if (note) note.textContent = cart.some((i) => i.type === "addon")
+      ? "Add the website package to order add-ons online"
+      : "Email me to set up your care plan";
   }
 }
 
 function handleCartCheckout() {
-  const mode = $("cartCheckoutBtn")?.dataset.mode;
-  if (mode === "deposit") {
-    closeCartDrawer();
-    openCartDepositModal();
-  } else if (mode === "care") {
-    const careItem = cart.find((i) => i.type === "care");
-    if (careItem?.stripeLink) window.open(careItem.stripeLink, "_blank", "noopener");
-  } else {
-    closeCartDrawer();
-    $("contact").scrollIntoView({ behavior: "smooth" });
+  closeCartDrawer();
+  if ($("cartCheckoutBtn")?.dataset.mode === "order") openOrderModal();
+  else $("contact").scrollIntoView({ behavior: "smooth" });
+}
+
+/* =====================================================================
+   Checkout: send the order to me, then pay through Stripe
+   ===================================================================== */
+function newOrderNumber() {
+  const d = new Date();
+  const date = [d.getFullYear() % 100, d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("");
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const rand = Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => chars[n % chars.length]).join("");
+  return `PS-${date}-${rand}`;
+}
+
+/* Emails the order details to me. Returns true once Web3Forms accepts them. */
+async function sendOrder({ orderNumber, name, email }, summary) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    const fd = new FormData();
+    fd.append("access_key", CONFIG.web3formsKey);
+    fd.append("subject", `NEW ORDER ${orderNumber} — ${name} (check Stripe for payment)`);
+    fd.append("from_name", "Power Studio Storefront");
+    fd.append("name", name);
+    fd.append("email", email);
+    fd.append("message", summary);
+    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd, signal: ctrl.signal });
+    return (await res.json()).success === true;
+  } catch (_) {
+    return false;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-function openCartDepositModal() {
-  const { nonCare, projectTotal } = cartPricing();
+function openOrderModal() {
+  const { careItem, nonCare, projectTotal } = cartPricing();
+  const isProject = nonCare.length > 0;
+  const dueNow = isProject ? CONFIG.deposit : careItem.price;
+  const payLink = isProject ? CONFIG.stripeDepositLink : careLink(careItem);
+  const orderNumber = newOrderNumber();
 
-  const itemRows = cart.map((i) => {
-    const isCare = i.type === "care";
-    return `<div class="co-line${isCare ? " co-care-line" : ""}">
-      <span>${esc(i.name)}${isCare ? ` <small class="co-care-tag">(subscription — set up after launch)</small>` : ""}</span>
+  const itemRows = cart.map((i) => `
+    <div class="co-line${i.type === "care" ? " co-care-line" : ""}">
+      <span>${esc(i.name)}</span>
       <span>${esc(i.priceDisplay)}${i.priceSuffix ? ` <small>${esc(i.priceSuffix)}</small>` : ""}</span>
-    </div>`;
-  }).join("");
+    </div>`).join("");
 
   $("checkoutBody").innerHTML = `
     <div class="co-head">
-      <h3>Reserve your project</h3>
-      <p class="muted">Pay a small deposit to lock in your spot — it's fully credited to your total. I'll confirm next steps within 1–2 business days.</p>
+      <h3>Place your order</h3>
+      <p class="muted">Review your order. You'll pay securely through Stripe on the next step.</p>
     </div>
-    <div class="co-contact-row">
-      <div class="field"><label>Your name<input id="coName" name="name" required placeholder="Jane Smith" autocomplete="name"></label></div>
-      <div class="field"><label>Your email<input id="coEmail" type="email" name="email" required placeholder="jane@example.com" autocomplete="email"></label></div>
-    </div>
-    <div class="co-sum">
-      ${itemRows}
-      ${nonCare.length > 0 ? `<div class="co-line co-total"><span>Project total</span><b>${money(projectTotal)}</b></div>` : ""}
-      <div class="co-line co-total"><span>Pay now to reserve</span><b class="co-deposit-b">${money(CONFIG.deposit)}</b></div>
-    </div>
-    <div class="co-pay">
-      <button class="btn btn-primary btn-block" id="coPayBtn">Pay ${money(CONFIG.deposit)} deposit →</button>
-    </div>
-    <p class="co-note" id="coNote">Your order summary is emailed to us the moment you click — so I know exactly what you want before your deposit lands. Deposit credited to your total. No HST. Stripe-secured. <a href="#policies" id="coPolicies">Refund policy</a>.</p>
-    <p class="co-or">Not ready? <a href="#contact" id="coConsult">Book a free 15-min consult instead →</a></p>`;
+    <form id="coForm">
+      <div class="co-contact-row">
+        <div class="field"><label>Your name<input id="coName" required maxlength="60" placeholder="Jane Smith" autocomplete="name"></label></div>
+        <div class="field"><label>Your email<input id="coEmail" type="email" required maxlength="120" placeholder="jane@example.com" autocomplete="email"></label></div>
+      </div>
+      <div class="co-sum">
+        ${itemRows}
+        ${isProject ? `<div class="co-line co-total"><span>Project total</span><b>${money(projectTotal)}</b></div>` : ""}
+        <div class="co-line co-total"><span>Due now</span><b class="co-deposit-b">${money(dueNow)}</b></div>
+      </div>
+      <div class="co-pay"><button class="btn btn-primary btn-block" id="coPayBtn" type="submit">Continue to payment →</button></div>
+    </form>
+    <p class="co-note" id="coNote" role="status">No HST. <a href="#policies" class="coPolicies">Refund policy</a>.</p>`;
 
-  $("coPayBtn").addEventListener("click", async () => {
-    const nameEl = $("coName");
-    const emailEl = $("coEmail");
-    const nameVal = nameEl.value.trim();
-    const emailVal = emailEl.value.trim();
-
-    if (!nameVal) { nameEl.style.borderColor = "var(--brand)"; nameEl.focus(); toast("Please enter your name."); return; }
-    if (!emailVal || !emailEl.validity.valid) { emailEl.style.borderColor = "var(--brand)"; emailEl.focus(); toast("Please enter a valid email address."); return; }
-    nameEl.style.borderColor = ""; emailEl.style.borderColor = "";
+  $("coForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("coName").value.trim();
+    const email = $("coEmail").value.trim();
+    if (!name) { $("coName").focus(); toast("Please enter your name."); return; }
 
     const btn = $("coPayBtn");
     btn.disabled = true;
-    btn.textContent = "Sending order summary…";
+    btn.textContent = "Sending your order…";
 
-    // Build plain-text cart summary for the email
-    const cartLines = cart.map((i) => {
-      const suffix = i.priceSuffix ? ` ${i.priceSuffix}` : "";
-      const note = i.type === "care" ? " (subscription — billed separately after launch)" : "";
-      return `  • ${i.typeLabel}: ${i.name} — ${i.priceDisplay}${suffix}${note}`;
-    }).join("\n");
-    const balanceLine = nonCare.length > 0
-      ? `\nBalance to invoice after deposit: ${money(Math.max(0, projectTotal - CONFIG.deposit))}`
-      : "";
-    const emailBody =
-      `New $${CONFIG.deposit} booking deposit incoming via Stripe.\n\n` +
-      `Customer: ${nameVal}\nEmail: ${emailVal}\n\n` +
-      `Order summary:\n${cartLines}\n` +
-      `${nonCare.length > 0 ? `\nProject total (excl. care plan): ${money(projectTotal)}` : ""}` +
-      `\nDeposit paid via Stripe: ${money(CONFIG.deposit)}` +
-      `${balanceLine}\n\n` +
-      `Follow up with ${nameVal.split(" ")[0]} at ${emailVal} within 1–2 business days.`;
+    const lines = cart.map((i) => `  • ${i.name} — ${i.priceDisplay}${i.priceSuffix ? " " + i.priceSuffix : ""}`).join("\n");
+    const summary = `Order ${orderNumber}\nCustomer: ${name}\nEmail: ${email}\n\n${lines}\n\n` +
+      (isProject ? `Project total: ${money(projectTotal)}\n` : "") +
+      `Due now through Stripe: ${money(dueNow)} (not yet verified)`;
 
-    // Fire Web3Forms email — don't block Stripe redirect if it fails
-    try {
-      const fd = new FormData();
-      fd.append("access_key", CONFIG.web3formsKey);
-      fd.append("subject", `🔔 NEW DEPOSIT ORDER — ${nameVal} (Power Studio)`);
-      fd.append("from_name", "Power Studio Storefront");
-      fd.append("name", nameVal);
-      fd.append("email", emailVal);
-      fd.append("message", emailBody);
-      await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd });
-    } catch (_) { /* email failure shouldn't stop the payment */ }
-
-    // Open Stripe in a new tab
-    window.open(CONFIG.stripeLink, "_blank", "noopener");
-
-    // Confirm state in modal
-    btn.textContent = "✓ Order received — complete payment in the new tab";
-    btn.style.cssText = "background:var(--brand-dark);cursor:default";
-    const noteEl = $("coNote");
-    if (noteEl) noteEl.innerHTML = `Thanks ${esc(nameVal.split(" ")[0])}! I've got your order summary. Complete your ${money(CONFIG.deposit)} deposit in the new Stripe tab and I'll follow up within 1–2 business days.`;
-
-    // Clear cart and close modal after a moment
-    setTimeout(() => {
-      cart = []; saveCart(); updateCartCount(); renderCartItems();
-      closeCheckout();
-      toast("Deposit initiated! I'll be in touch soon.");
-    }, 3500);
+    if (!(await sendOrder({ orderNumber, name, email }, summary))) {
+      btn.disabled = false;
+      btn.textContent = "Try again →";
+      $("coNote").textContent = "Your order didn't go through. Please try again or email josh@powerstudiostorefront.com.";
+      return;
+    }
+    cart = []; saveCart(); updateCartCount(); renderCartItems();
+    showPaymentStep({ orderNumber, email, dueNow, isProject, payLink });
   });
 
-  $("coConsult").addEventListener("click", () => { closeCheckout(); $("contact").scrollIntoView({ behavior: "smooth" }); });
-  $("coPolicies").addEventListener("click", closeCheckout);
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  $("checkoutBody").querySelector(".coPolicies").addEventListener("click", closeCheckout);
+  openModal();
+}
+
+function showPaymentStep({ orderNumber, email, dueNow, isProject, payLink }) {
+  // The order number and email travel with the link so payments are easy to match
+  const url = `${payLink}?client_reference_id=${encodeURIComponent(orderNumber)}&prefilled_email=${encodeURIComponent(email)}`;
+
+  $("checkoutBody").innerHTML = `
+    <div class="co-head">
+      <p class="pay-eyebrow">Order ${esc(orderNumber)}</p>
+      <h3>Complete your ${isProject ? "deposit" : "subscription"}</h3>
+      <p class="muted">Your order details have been received. Complete your payment to ${isProject ? "reserve your project" : "start your care plan"}.</p>
+    </div>
+    <div class="pay-card">
+      <div class="pay-amount"><span>Amount due${isProject ? "" : " monthly"}</span><b>${money(dueNow)} <small>CAD</small></b></div>
+    </div>
+    <a class="btn btn-primary btn-block" href="${esc(url)}" target="_blank" rel="noopener">Pay securely with Stripe →</a>
+    <p class="co-note">Payment opens on Stripe in a new tab. Your card details are never entered on this site.</p>
+    <p class="co-note">Questions before paying? Email <a href="mailto:josh@powerstudiostorefront.com?subject=Order%20${esc(orderNumber)}">josh@powerstudiostorefront.com</a>. See the <a href="#policies" class="coPolicies">refund policy</a>.</p>`;
+
+  $("checkoutBody").querySelector(".coPolicies").addEventListener("click", closeCheckout);
 }
 
 /* =====================================================================
@@ -408,10 +408,10 @@ function renderWork() {
 function renderPackages() {
   $("packageGrid").innerHTML = PACKAGES.map((p) => `
     <div class="package ${p.featured ? "featured" : ""}">
-      ${p.featured ? `<span class="package-tag">Most popular</span>` : ""}
+      <span class="package-tag">One flat price</span>
       <h3>${esc(p.name)}</h3>
       <p class="pkg-for">${esc(p.for)}</p>
-      <div class="price">${money(p.price)}<small>${p.priceSuffix || ""}</small></div>
+      <div class="price">${money(p.price)}<small> one-time</small></div>
       <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
       <button class="btn ${p.featured ? "btn-primary" : "btn-ghost"}" data-pkg="${p.id}">Add to cart</button>
     </div>`).join("");
@@ -426,9 +426,8 @@ function renderPackages() {
         typeLabel: "Website Package",
         name: p.name,
         price: p.price,
-        priceDisplay: money(p.price) + (p.priceSuffix || ""),
+        priceDisplay: money(p.price),
         priceSuffix: "",
-        stripeLink: p.stripeLink,
       });
     }));
 }
@@ -441,7 +440,7 @@ function renderAddons() {
     <li>
       <span>${esc(a.name)}</span>
       <span class="addon-right">
-        <b>${esc(a.price)}</b>
+        <b>${money(a.price)}</b>
         <button class="btn btn-ghost btn-sm addon-btn" data-addon="${esc(a.id)}">+ Add</button>
       </span>
     </li>`).join("");
@@ -455,10 +454,9 @@ function renderAddons() {
         type: "addon",
         typeLabel: "Add-on",
         name: a.name,
-        price: a.priceNum,
-        priceDisplay: a.price,
+        price: a.price,
+        priceDisplay: money(a.price),
         priceSuffix: "",
-        stripeLink: a.stripeLink,
       });
     }));
 }
@@ -487,15 +485,15 @@ function renderCare() {
         price: c.price,
         priceDisplay: money(c.price),
         priceSuffix: "/ month",
-        stripeLink: c.stripeLink,
       });
     }));
 }
 
 /* =====================================================================
-   Checkout / deposit modal
+   Modal open / close
    ===================================================================== */
 const modal = $("checkoutModal");
+function openModal() { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
 function closeCheckout() { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
 $("checkoutClose").addEventListener("click", closeCheckout);
 modal.addEventListener("click", (e) => { if (e.target === modal) closeCheckout(); });
@@ -528,7 +526,7 @@ $("contactForm").addEventListener("submit", async (e) => {
     const subject = encodeURIComponent(`New project request — ${fd.get("name") || ""}`);
     const body = encodeURIComponent(
       `Name: ${fd.get("name") || ""}\nEmail: ${fd.get("email") || ""}\nBusiness: ${fd.get("business") || ""}\n` +
-      `Interested in: ${fd.get("package") || ""}\nBudget: ${fd.get("budget") || ""}\n\n${fd.get("message") || ""}`);
+      `Interested in: ${fd.get("package") || ""}\n\n${fd.get("message") || ""}`);
     window.location.href = `mailto:josh@powerstudiostorefront.com?subject=${subject}&body=${body}`;
     toast("Opening your email app to send your request…");
     return;
