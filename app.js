@@ -11,7 +11,7 @@ const CONFIG = {
   web3formsKey: "118e9a29-bf8e-4f4b-b262-09ea5a1de6af",
   deposit: 99,
   // Stripe Payment Link for the $99 website deposit
-  stripeDepositLink: "https://buy.stripe.com/6oUfZj9hd5IF03y5Pr9oc0j",
+  stripeDepositLink: "https://buy.stripe.com/7sYdRbdxt2wt5nSa5H9oc0k",
 };
 
 /* ---------- Framework demos ---------- */
