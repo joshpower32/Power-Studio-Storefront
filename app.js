@@ -12,7 +12,6 @@ const CONFIG = {
   deposit: 99,
   // Stripe Payment Link for the $99 website deposit
   stripeDepositLink: "https://buy.stripe.com/6oUfZj9hd5IF03y5Pr9oc0j",
-  aboutPortraitImage: "assets/joshua-portrait.jpg",
 };
 
 /* ---------- Framework demos ---------- */
@@ -549,13 +548,13 @@ $("contactForm").addEventListener("submit", async (e) => {
     if (res.ok && data.success) {
       form.reset();
       toast(`Thanks ${firstName} — got it! I'll reply within 1–2 business days.`);
-      $("contactNote").textContent = "Request sent ✓ — check your email for my reply soon.";
+      $("contactNote").textContent = "Request sent ✓ — I'll reply by email.";
     } else {
       throw new Error(data.message || "Send failed");
     }
   } catch (err) {
     toast("Couldn't send — please email josh@powerstudiostorefront.com directly.");
-    $("contactNote").textContent = "Something went wrong sending the form. Email josh@powerstudiostorefront.com and I'll get right back to you.";
+    $("contactNote").textContent = "Something went wrong sending the form. Email josh@powerstudiostorefront.com and I'll get back to you.";
   } finally {
     btn.disabled = false;
     btn.textContent = original;
@@ -595,4 +594,3 @@ renderAddons();
 renderCare();
 updateCartCount();
 renderCartItems();
-if (CONFIG.aboutPortraitImage) $("aboutPortrait").style.backgroundImage = `url("${CONFIG.aboutPortraitImage}")`;

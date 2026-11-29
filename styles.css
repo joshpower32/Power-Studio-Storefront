@@ -1,7 +1,7 @@
 /* =====================================================================
    Power Studio — Freelancer storefront
    ---------------------------------------------------------------------
-   Joshua's own sales site: showcases the framework demos, sells web
+   The studio sales site: showcases the framework demos, sells web
    packages, and takes orders. Dark + gold premium theme.
    Content (demos, packages, care plans, add-ons) is
    data-driven from arrays in app.js — add a framework by adding an entry.
@@ -181,14 +181,6 @@ em { color: var(--brand); font-style: italic; }
 .step-num { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand); font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; margin-bottom: 12px; }
 .process-steps h3 { font-size: 1.1rem; margin: 0 0 .35rem; }
 .process-steps p { margin: 0; color: var(--muted); font-size: .9rem; }
-
-/* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px; align-items: center; }
-.about-portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--brand-soft); border: 3px solid rgb(225, 199, 54); box-shadow: var(--shadow-md); background-size: 125%; background-position: 100% 15%; overflow: hidden; }
-.about-copy h2 { font-size: 2.3rem; margin: 0 0 .6rem; }
-.about-copy p { color: #cbc9c2; margin: 0 0 1rem; }
-.about-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.about-badges span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: .84rem; }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: start; }
@@ -472,9 +464,8 @@ em { color: var(--brand); font-style: italic; }
     .nav-links a { padding: 13px 20px; border-top: 1px solid var(--line); }
     .strip-inner { grid-template-columns: 1fr 1fr; }
     .process-steps { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 28px; }
     .compare-grid { grid-template-columns: 1fr; }
-    .about-portrait { width: 100%; max-width: 320px; justify-self: center; order: -1; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
 }
 @media (max-width: 480px) {

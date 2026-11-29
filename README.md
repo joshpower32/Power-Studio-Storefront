@@ -1,4 +1,4 @@
-# Power Studio — Freelancer Storefront (Joshua's own sales site)
+# Power Studio — Storefront
 
 The site that ties the whole framework library together: it **showcases your demos**, sells
 your **web packages** with clear pricing and recurring **care plans**, and takes
@@ -46,7 +46,6 @@ email app so no lead is ever lost.
 
 - Brand/colours: `:root` tokens in `styles.css`; `Power Studio` name + contact info in
   `index.html` (header, hero, about, contact, footer).
-- Swap the about portrait with `aboutPortraitImage` in `CONFIG`; demo thumbnails come from each
   item's `preview` URL (or set an `image:`).
 
 ## Local preview
