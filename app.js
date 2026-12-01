@@ -10,6 +10,9 @@
 const CONFIG = {
   web3formsKey: "118e9a29-bf8e-4f4b-b262-09ea5a1de6af",
   deposit: 99,
+  // Change the version whenever you change agreement.html
+  agreementUrl: "agreement.html",
+  agreementVersion: "2026-11-30",
   // Stripe Payment Link for the $99 website deposit
   stripeDepositLink: "https://buy.stripe.com/bJe5kF2SP0ol2bG6Tv9oc0o",
 };
@@ -57,7 +60,7 @@ const PORTFOLIO = [
 /* ---------- Website package (one price for any demo) ---------- */
 const PACKAGES = [
   { id: "website", name: "Custom Website", price: 699, featured: true, for: "Any demo on this page, or your own idea — same price for every business.",
-    features: ["Built from any demo, including the 3D ones", "Up to 5 pages / sections", "Your branding, content, and colours", "Mobile-friendly and fast", "Contact / booking request form", "Basic SEO setup", "Free hosting setup", "2 rounds of revisions", "Live in about 2 weeks"] },
+    features: ["Built from any demo, including the 3D ones", "Up to 5 pages / sections", "Your branding, content, and colours", "Mobile-friendly and fast", "Contact / booking request form", "Basic SEO setup", "Free hosting setup", "2 rounds of revisions", "Ready to publish within 8 weeks of receiving your materials"] },
 ];
 
 /* ---------- Add-ons ---------- */
@@ -276,13 +279,13 @@ function newOrderNumber() {
 }
 
 /* Emails the order details to me. Returns true once Web3Forms accepts them. */
-async function sendOrder({ orderNumber, name, email }, summary) {
+async function sendOrder({ orderNumber, name, email, personal }, summary) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 25000);
   try {
     const fd = new FormData();
     fd.append("access_key", CONFIG.web3formsKey);
-    fd.append("subject", `NEW ORDER ${orderNumber} — ${name} (check Stripe for payment)`);
+    fd.append("subject", personal ? `PERSONAL REQUEST ${orderNumber} — ${name} (send agreement, unpaid)` : `NEW ORDER ${orderNumber} — ${name} (check Stripe for payment)`);
     fd.append("from_name", "Power Studio Storefront");
     fd.append("name", name);
     fd.append("email", email);
@@ -312,57 +315,93 @@ function openOrderModal() {
   $("checkoutBody").innerHTML = `
     <div class="co-head">
       <h3>Place your order</h3>
-      <p class="muted">Review your order. You'll pay securely through Stripe on the next step.</p>
+      <p class="muted">Review your order. Business orders are paid securely through Stripe on the next step.</p>
     </div>
     <form id="coForm">
       <div class="co-contact-row">
         <div class="field"><label>Your name<input id="coName" required maxlength="60" placeholder="Jane Smith" autocomplete="name"></label></div>
         <div class="field"><label>Your email<input id="coEmail" type="email" required maxlength="120" placeholder="jane@example.com" autocomplete="email"></label></div>
       </div>
+      <div class="field"><label>I'm buying for<select id="coPurpose" required><option value="">Choose one</option><option value="business">Business purposes</option><option value="personal">Personal purposes</option></select></label></div>
+      <p class="co-note" id="coPersonal" style="display:none">For personal projects, nothing is paid online yet. Send your details and I'll email you the agreement to review first.</p>
+      ${isProject ? `
+      <div class="field"><label>Business name (if any)<input id="coBusiness" maxlength="100" autocomplete="organization"></label></div>
+      <div class="field"><label>Mailing address<input id="coAddress" required maxlength="200" autocomplete="street-address"></label></div>
+      <div class="field"><label>Phone<input id="coPhone" type="tel" required maxlength="30" autocomplete="tel"></label></div>
+      <div class="field"><label>Demo or design style you like<input id="coStyle" required maxlength="100"></label></div>
+      <div class="field"><label>Tell me about your project (include quantities for add-ons)<textarea id="coNotes" required maxlength="1500" rows="4"></textarea></label></div>
+      <label class="co-agree"><input type="checkbox" id="coPortfolio"><span>Optional: you may show my finished website in your portfolio.</span></label>` : ""}
       <div class="co-sum">
         ${itemRows}
         ${isProject ? `<div class="co-line co-total"><span>Project total</span><b>${money(projectTotal)}</b></div>` : ""}
-        <div class="co-line co-total"><span>Due now</span><b class="co-deposit-b">${money(dueNow)}</b></div>
+        <div class="co-line co-total" id="coDue"><span>Due now</span><b class="co-deposit-b">${money(dueNow)}</b></div>
       </div>
-      ${isProject ? `<label class="co-agree"><input type="checkbox" id="coAgree" required>
-        <span>I understand the ${money(CONFIG.deposit)} deposit is non-refundable and agree to the deposit and refund policy below.</span></label>
-      <details class="co-terms"><summary>Read the deposit and refund policy</summary>${document.querySelector("#policies .policy-card p").innerHTML}</details>` : ""}
+      ${isProject ? `<div id="coAccept"><p><a href="${CONFIG.agreementUrl}" target="_blank" rel="noopener">Read the Website Design Agreement</a> (opens in a new tab)</p>
+      <label class="co-agree"><input type="checkbox" id="coAgree" required>
+        <span>I have read and accept the Website Design Agreement, and understand the ${money(CONFIG.deposit)} deposit is non-refundable.</span></label>
+      <div class="field"><label>Type your full name as your signature<input id="coSignature" required maxlength="60"></label></div></div>` : ""}
       <div class="co-pay"><button class="btn btn-primary btn-block" id="coPayBtn" type="submit">Continue to payment →</button></div>
     </form>
     <p class="co-note" id="coNote" role="status">No HST.${isProject ? "" : ` <a href="#policies" class="coPolicies">Refund policy</a>.`}</p>`;
+
+  // Personal-purpose buyers send a request only: no online acceptance or payment
+  const isPersonal = () => $("coPurpose").value === "personal";
+  $("coPurpose").addEventListener("change", () => {
+    const personal = isPersonal();
+    $("coPersonal").style.display = personal ? "" : "none";
+    $("coDue").style.display = personal ? "none" : "";
+    if (isProject) {
+      $("coAccept").style.display = personal ? "none" : "";
+      $("coAgree").required = $("coSignature").required = !personal;
+    }
+    $("coPayBtn").textContent = personal ? "Send my request →" : "Continue to payment →";
+  });
 
   $("coForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = $("coName").value.trim();
     const email = $("coEmail").value.trim();
     if (!name) { $("coName").focus(); toast("Please enter your name."); return; }
-    if (isProject && !$("coAgree").checked) { $("coAgree").focus(); toast("Please accept the deposit policy."); return; }
+    if (!$("coPurpose").value) { $("coPurpose").focus(); toast("Please choose what you're buying for."); return; }
+    const personal = isPersonal();
+    if (isProject && !personal && !$("coAgree").checked) { $("coAgree").focus(); toast("Please accept the agreement."); return; }
+    const val = (id) => ($(id)?.value || "").trim();
+    if (isProject) {
+      const missing = ["coAddress", "coPhone", "coStyle", "coNotes", ...(personal ? [] : ["coSignature"])].find((id) => !val(id));
+      if (missing) { $(missing).focus(); toast("Please complete all required fields."); return; }
+    }
 
     const btn = $("coPayBtn");
     btn.disabled = true;
-    btn.textContent = "Sending your order…";
+    btn.textContent = "Sending…";
 
     const lines = cart.map((i) => `  • ${i.name} — ${i.priceDisplay}${i.priceSuffix ? " " + i.priceSuffix : ""}`).join("\n");
-    const summary = `Order ${orderNumber}\nCustomer: ${name}\nEmail: ${email}\n\n${lines}\n\n` +
+    const details = isProject ? `\nCLIENT DETAILS\nBusiness: ${val("coBusiness") || "None"}\nAddress: ${val("coAddress")}\nPhone: ${val("coPhone")}\nStyle: ${val("coStyle")}\nProject: ${val("coNotes")}\nPortfolio permission: ${$("coPortfolio").checked ? "Yes" : "No"}` : "";
+    const acceptance = isProject && !personal ? `\n\nACCEPTANCE\nAccepted the Website Design Agreement, version ${CONFIG.agreementVersion}, including the non-refundable deposit\nAgreement: ${new URL(CONFIG.agreementUrl, location.href).href}\nTyped signature: ${val("coSignature")}\nDate and time: ${new Date().toLocaleString("en-CA", { timeZoneName: "short" })}` : "";
+    const summary = `Order ${orderNumber}\nCustomer: ${name}\nEmail: ${email}\nBuying for: ${personal ? "Personal purposes" : "Business purposes"}\n\n${lines}\n\n` +
       (isProject ? `Project total: ${money(projectTotal)}\n` : "") +
-      `Due now through Stripe: ${money(dueNow)} (not yet verified)` +
-      (isProject ? `\nCustomer accepted the non-refundable deposit policy on ${new Date().toLocaleString("en-CA")}` : "");
+      (personal ? "PERSONAL-USE REQUEST: not accepted, nothing paid. Email the agreement with your business address and phone before they accept or pay." : `Due now through Stripe: ${money(dueNow)} (not yet verified)`) +
+      details + acceptance;
 
-    if (!(await sendOrder({ orderNumber, name, email }, summary))) {
+    if (!(await sendOrder({ orderNumber, name, email, personal }, summary))) {
       btn.disabled = false;
       btn.textContent = "Try again →";
       $("coNote").textContent = "Your order didn't go through. Please try again or email josh@powerstudiostorefront.com.";
       return;
     }
     cart = []; saveCart(); updateCartCount(); renderCartItems();
-    showPaymentStep({ orderNumber, email, dueNow, isProject, payLink });
+    if (personal) {
+      $("checkoutBody").innerHTML = `<div class="co-head"><p class="pay-eyebrow">Request ${esc(orderNumber)}</p><h3>Request sent</h3><p class="muted">Nothing has been charged. I'll email you the agreement to review, usually within 1–2 business days.</p></div>`;
+      return;
+    }
+    showPaymentStep({ orderNumber, email, dueNow, isProject, payLink, summary });
   });
 
   $("checkoutBody").querySelector(".coPolicies")?.addEventListener("click", closeCheckout);
   openModal();
 }
 
-function showPaymentStep({ orderNumber, email, dueNow, isProject, payLink }) {
+function showPaymentStep({ orderNumber, email, dueNow, isProject, payLink, summary }) {
   // The order number and email travel with the link so payments are easy to match
   const url = `${payLink}?client_reference_id=${encodeURIComponent(orderNumber)}&prefilled_email=${encodeURIComponent(email)}`;
 
@@ -376,6 +415,7 @@ function showPaymentStep({ orderNumber, email, dueNow, isProject, payLink }) {
       <div class="pay-amount"><span>Amount due${isProject ? "" : " monthly"}</span><b>${money(dueNow)} <small>CAD</small></b></div>
     </div>
     <a class="btn btn-primary btn-block" href="${esc(url)}" target="_blank" rel="noopener">Pay securely with Stripe →</a>
+    ${isProject ? `<p class="co-note"><a id="coCopy" href="data:text/plain;charset=utf-8,${encodeURIComponent(summary)}" download="${esc(orderNumber)}.txt">Download your order record</a> · <a href="${CONFIG.agreementUrl}" target="_blank" rel="noopener">Save a copy of the agreement</a></p>` : ""}
     <p class="co-note">Payment opens on Stripe in a new tab. Your card details are never entered on this site.</p>
     <p class="co-note">Questions before paying? Email <a href="mailto:josh@powerstudiostorefront.com?subject=Order%20${esc(orderNumber)}">josh@powerstudiostorefront.com</a>. See the <a href="#policies" class="coPolicies">refund policy</a>.</p>`;
 
