@@ -12,7 +12,7 @@ const CONFIG = {
   deposit: 99,
   // Change the version whenever you change agreement.html
   agreementUrl: "agreement.html",
-  agreementVersion: "2026-11-30",
+  agreementVersion: "2026-12-02",
   // Stripe Payment Link for the $99 website deposit
   stripeDepositLink: "https://buy.stripe.com/bJe5kF2SP0ol2bG6Tv9oc0o",
 };
