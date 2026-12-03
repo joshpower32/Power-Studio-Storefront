@@ -299,6 +299,80 @@ async function sendOrder({ orderNumber, name, email, personal }, summary) {
   }
 }
 
+/* ---------- Style picker: dropdown with demo thumbnails ---------- */
+const CUSTOM_STYLE = "My own idea / not sure yet";
+const previewSrc = (p) => p.image || `assets/previews/${p.id}.jpg`;
+
+function styleOptionsHTML() {
+  const demos = PORTFOLIO.map((p) => `
+    <li role="option" tabindex="-1" aria-selected="false" data-value="${esc(p.name)}">
+      <img class="sp-thumb" src="${esc(previewSrc(p))}" alt="" width="64" height="40" loading="lazy" decoding="async">
+      <span class="sp-text"><b>${esc(p.name)}</b><small>${esc(p.tagline)}</small></span>
+    </li>`).join("");
+  const custom = `
+    <li role="option" tabindex="-1" aria-selected="false" data-value="${esc(CUSTOM_STYLE)}">
+      <span class="sp-thumb sp-thumb--blank" aria-hidden="true">&#9670;</span>
+      <span class="sp-text"><b>My own idea / not sure yet</b><small>Describe it in the project notes</small></span>
+    </li>`;
+  return demos + custom;
+}
+
+function initStylePicker() {
+  const field = $("coStyleField");
+  if (!field) return;
+  const btn = $("coStyleBtn"), list = $("coStyleList"), hidden = $("coStyle");
+  const val = btn.querySelector(".sp-val");
+  const opts = [...list.querySelectorAll("[role=option]")];
+
+  const close = (refocus) => {
+    list.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    if (refocus) btn.focus();
+  };
+  const open = () => {
+    list.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    const target = opts.find((o) => o.getAttribute("aria-selected") === "true") || opts[0];
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "nearest" });
+    list.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  const choose = (opt) => {
+    opts.forEach((o) => o.setAttribute("aria-selected", String(o === opt)));
+    hidden.value = opt.dataset.value;
+    val.classList.remove("sp-placeholder");
+    const thumb = opt.querySelector(".sp-thumb").cloneNode(true);
+    const name = document.createElement("span");
+    name.className = "sp-text";
+    name.innerHTML = `<b>${esc(opt.dataset.value)}</b>`;
+    val.replaceChildren(thumb, name);
+    btn.classList.remove("invalid");
+    close(true);
+  };
+
+  btn.addEventListener("click", () => (list.hidden ? open() : close(false)));
+  btn.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (list.hidden) open(); }
+  });
+  opts.forEach((o) => o.addEventListener("click", () => choose(o)));
+  list.addEventListener("keydown", (e) => {
+    const i = opts.indexOf(document.activeElement);
+    const go = (n) => { e.preventDefault(); opts[Math.max(0, Math.min(opts.length - 1, n))].focus(); };
+    if (e.key === "ArrowDown") go(i + 1);
+    else if (e.key === "ArrowUp") go(i - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(opts.length - 1);
+    else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); choose(opts[i]); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }  // don't close the whole checkout
+    else if (e.key === "Tab") close(false);
+  });
+  const onDoc = (e) => {
+    if (!document.body.contains(field)) { document.removeEventListener("pointerdown", onDoc); return; }
+    if (!list.hidden && !field.contains(e.target)) close(false);
+  };
+  document.addEventListener("pointerdown", onDoc);
+}
+
 function openOrderModal() {
   const { careItem, nonCare, projectTotal } = cartPricing();
   const isProject = nonCare.length > 0;
@@ -328,7 +402,14 @@ function openOrderModal() {
       <div class="field"><label>Business name (if any)<input id="coBusiness" maxlength="100" autocomplete="organization"></label></div>
       <div class="field"><label>Mailing address<input id="coAddress" required maxlength="200" autocomplete="street-address"></label></div>
       <div class="field"><label>Phone<input id="coPhone" type="tel" required maxlength="30" autocomplete="tel"></label></div>
-      <div class="field"><label>Demo or design style you like<input id="coStyle" required maxlength="100"></label></div>
+      <div class="field style-picker" id="coStyleField">
+        <label for="coStyleBtn">Demo or design style you like</label>
+        <input type="hidden" id="coStyle">
+        <button type="button" class="sp-btn" id="coStyleBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="coStyleList">
+          <span class="sp-val sp-placeholder">Choose a style&hellip;</span><span class="sp-chev" aria-hidden="true"></span>
+        </button>
+        <ul class="sp-list" id="coStyleList" role="listbox" aria-label="Demo or design style" hidden>${styleOptionsHTML()}</ul>
+      </div>
       <div class="field"><label>Tell me about your project (include quantities for add-ons)<textarea id="coNotes" required maxlength="1500" rows="4"></textarea></label></div>
       <label class="co-agree"><input type="checkbox" id="coPortfolio"><span>Optional: you may show my finished website in your portfolio.</span></label>` : ""}
       <div class="co-sum">
@@ -343,6 +424,8 @@ function openOrderModal() {
       <div class="co-pay"><button class="btn btn-primary btn-block" id="coPayBtn" type="submit">Continue to payment →</button></div>
     </form>
     <p class="co-note" id="coNote" role="status">No HST.${isProject ? "" : ` <a href="#policies" class="coPolicies">Refund policy</a>.`}</p>`;
+
+  if (isProject) initStylePicker();
 
   // Personal-purpose buyers send a request only: no online acceptance or payment
   const isPersonal = () => $("coPurpose").value === "personal";
@@ -368,7 +451,11 @@ function openOrderModal() {
     const val = (id) => ($(id)?.value || "").trim();
     if (isProject) {
       const missing = ["coAddress", "coPhone", "coStyle", "coNotes", ...(personal ? [] : ["coSignature"])].find((id) => !val(id));
-      if (missing) { $(missing).focus(); toast("Please complete all required fields."); return; }
+      if (missing) {
+        if (missing === "coStyle") { $("coStyleBtn").classList.add("invalid"); $("coStyleBtn").focus(); }
+        else $(missing).focus();
+        toast("Please complete all required fields."); return;
+      }
     }
 
     const btn = $("coPayBtn");
