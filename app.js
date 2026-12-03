@@ -400,8 +400,8 @@ function openOrderModal() {
       <p class="co-note" id="coPersonal" style="display:none">For personal projects, nothing is paid online yet. Send your details and I'll email you the agreement to review first.</p>
       ${isProject ? `
       <div class="field"><label>Business name (if any)<input id="coBusiness" maxlength="100" autocomplete="organization"></label></div>
-      <div class="field"><label>Mailing address<input id="coAddress" required maxlength="200" autocomplete="street-address"></label></div>
-      <div class="field"><label>Phone<input id="coPhone" type="tel" required maxlength="30" autocomplete="tel"></label></div>
+      <div class="field"><label>Mailing address <span style="font-weight:400;color:var(--muted)">(optional)</span><input id="coAddress" maxlength="200" autocomplete="street-address"></label></div>
+      <div class="field"><label>Phone <span style="font-weight:400;color:var(--muted)">(optional)</span><input id="coPhone" type="tel" maxlength="30" autocomplete="tel"></label></div>
       <div class="field style-picker" id="coStyleField">
         <label for="coStyleBtn">Demo or design style you like</label>
         <input type="hidden" id="coStyle">
@@ -410,7 +410,7 @@ function openOrderModal() {
         </button>
         <ul class="sp-list" id="coStyleList" role="listbox" aria-label="Demo or design style" hidden>${styleOptionsHTML()}</ul>
       </div>
-      <div class="field"><label>Tell me about your project (include quantities for add-ons)<textarea id="coNotes" required maxlength="1500" rows="4"></textarea></label></div>
+      <div class="field"><label>Tell me about your project <span style="font-weight:400;color:var(--muted)">(optional)</span><textarea id="coNotes" maxlength="1500" rows="4" placeholder="${nonCare.some((i) => i.type === "addon") ? "Your business, your goals, and how many of each add-on you need" : "Your business, your goals, anything you'd like me to know"}"></textarea></label></div>
       <label class="co-agree"><input type="checkbox" id="coPortfolio"><span>Optional: you may show my finished website in your portfolio.</span></label>` : ""}
       <div class="co-sum">
         ${itemRows}
@@ -450,7 +450,7 @@ function openOrderModal() {
     if (isProject && !personal && !$("coAgree").checked) { $("coAgree").focus(); toast("Please accept the agreement."); return; }
     const val = (id) => ($(id)?.value || "").trim();
     if (isProject) {
-      const missing = ["coAddress", "coPhone", "coStyle", "coNotes", ...(personal ? [] : ["coSignature"])].find((id) => !val(id));
+      const missing = ["coStyle", ...(personal ? [] : ["coSignature"])].find((id) => !val(id));
       if (missing) {
         if (missing === "coStyle") { $("coStyleBtn").classList.add("invalid"); $("coStyleBtn").focus(); }
         else $(missing).focus();
@@ -463,7 +463,7 @@ function openOrderModal() {
     btn.textContent = "Sending…";
 
     const lines = cart.map((i) => `  • ${i.name} — ${i.priceDisplay}${i.priceSuffix ? " " + i.priceSuffix : ""}`).join("\n");
-    const details = isProject ? `\nCLIENT DETAILS\nBusiness: ${val("coBusiness") || "None"}\nAddress: ${val("coAddress")}\nPhone: ${val("coPhone")}\nStyle: ${val("coStyle")}\nProject: ${val("coNotes")}\nPortfolio permission: ${$("coPortfolio").checked ? "Yes" : "No"}` : "";
+    const details = isProject ? `\nCLIENT DETAILS\nBusiness: ${val("coBusiness") || "None"}\nAddress: ${val("coAddress") || "Not provided"}\nPhone: ${val("coPhone") || "Not provided"}\nStyle: ${val("coStyle")}\nProject: ${val("coNotes") || "Not provided"}\nPortfolio permission: ${$("coPortfolio").checked ? "Yes" : "No"}` : "";
     const acceptance = isProject && !personal ? `\n\nACCEPTANCE\nAccepted the Website Design Agreement, version ${CONFIG.agreementVersion}, including the non-refundable deposit\nAgreement: ${new URL(CONFIG.agreementUrl, location.href).href}\nTyped signature: ${val("coSignature")}\nDate and time: ${new Date().toLocaleString("en-CA", { timeZoneName: "short" })}` : "";
     const summary = `Order ${orderNumber}\nCustomer: ${name}\nEmail: ${email}\nBuying for: ${personal ? "Personal purposes" : "Business purposes"}\n\n${lines}\n\n` +
       (isProject ? `Project total: ${money(projectTotal)}\n` : "") +
