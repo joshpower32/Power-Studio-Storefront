@@ -428,11 +428,10 @@ function showPaymentStep({ orderNumber, email, dueNow, isProject, payLink, summa
 function renderWork() {
   $("workGrid").innerHTML = PORTFOLIO.map((p, i) => {
     const host = p.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-    const thumb = p.preview
-      ? `<iframe src="${esc(p.preview)}" title="${esc(p.name)} live preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>`
-      : p.image
-        ? `<img src="${esc(p.image)}" alt="Live preview of the ${esc(p.name)} demo site" loading="lazy">`
-        : gradientSVG(i + 1);
+    // Static screenshots load instantly; the live demo opens when a card is clicked.
+    // (Loading 12 live demo sites inside iframes made the page heavy, especially on phones.)
+    const img = p.image || `assets/previews/${p.id}.jpg`;
+    const thumb = `<img src="${esc(img)}" alt="Preview of the ${esc(p.name)} demo site" width="640" height="400" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block" onerror="this.outerHTML=this.dataset.fallback" data-fallback="${esc(gradientSVG(i + 1))}">`;
     return `
     <a class="work-card" href="${esc(p.url)}" target="_blank" rel="noopener">
       <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">${esc(host)}</span></div>
