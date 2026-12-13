@@ -194,7 +194,7 @@ to review first.</li>
 </ul>"""),
         ("demos", "Demo websites", """
 <p>The demo websites linked from this site are samples that show what I can build. Their businesses, names, prices, reviews
-and contact details are placeholders, and their forms don't send real bookings or orders. Some demo images are stock photos
+and contact details are placeholders, and their forms don't send real bookings or orders. Some demo images are stock images
 used under their own licences.</p>"""),
         ("ip", "Content on this site", """
 <p>The text, design and code of this website belong to Power Studio. You're welcome to share links to it, but please don't
