@@ -48,6 +48,20 @@ email app so no lead is ever lost.
   `index.html` (header, hero, about, contact, footer).
   item's `preview` URL (or set an `image:`).
 
+## Legal pages, consent & accessibility
+
+- `privacy.html`, `terms.html`, `refund-policy.html`, `cookies.html`, `accessibility.html` are built by
+  `python3 scripts/build_legal.py` (edit the wording there, re-run, commit). Keep the refund and care-plan
+  wording in step with `agreement.html`.
+- Both forms carry a required privacy checkbox (`form-consent.js`). `PSFormConsent.stamp(fd)` adds a
+  timestamped "Privacy consent" line to every Web3Forms email, as your consent record.
+- No cookie banner is needed: the site has no analytics, ads or embeds, and the cart uses strictly necessary
+  local storage. **If you ever add analytics or a third-party embed, add a consent banner first** (the
+  compliance kit's `consent.js`).
+- The cart and checkout are accessible dialogs (`dialog-a11y.js`): focus moves in, stays in, Esc closes,
+  and focus returns to the button that opened them.
+- `site.json`, `legal.css`, `consent.css` come from the PowerStudio compliance kit.
+
 ## Local preview
 
 ```bash

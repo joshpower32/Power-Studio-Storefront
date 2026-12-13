@@ -263,7 +263,9 @@ function updateCheckoutButton() {
 
 function handleCartCheckout() {
   closeCartDrawer();
-  if ($("cartCheckoutBtn")?.dataset.mode === "order") openOrderModal();
+  // Open checkout on the next tick, once the drawer has closed and handed focus back to the cart button,
+  // so closing checkout returns focus there
+  if ($("cartCheckoutBtn")?.dataset.mode === "order") setTimeout(openOrderModal, 0);
   else $("contact").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -290,6 +292,7 @@ async function sendOrder({ orderNumber, name, email, personal }, summary) {
     fd.append("name", name);
     fd.append("email", email);
     fd.append("message", summary);
+    window.PSFormConsent?.stamp(fd, $("coForm"));  // timestamped privacy consent record
     const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd, signal: ctrl.signal });
     return (await res.json()).success === true;
   } catch (_) {
@@ -347,6 +350,7 @@ function initStylePicker() {
     name.innerHTML = `<b>${esc(opt.dataset.value)}</b>`;
     val.replaceChildren(thumb, name);
     btn.classList.remove("invalid");
+    btn.removeAttribute("aria-invalid");
     close(true);
   };
 
@@ -388,10 +392,11 @@ function openOrderModal() {
 
   $("checkoutBody").innerHTML = `
     <div class="co-head">
-      <h3>Place your order</h3>
+      <h3 id="coTitle">Place your order</h3>
       <p class="muted">Review your order. Business orders are paid securely through Stripe on the next step.</p>
     </div>
-    <form id="coForm">
+    <form id="coForm" aria-labelledby="coTitle" data-consent-purpose="process my order and deliver my website">
+      <p class="form-req-note">All fields are required unless marked optional.</p>
       <div class="co-contact-row">
         <div class="field"><label>Your name<input id="coName" required maxlength="60" placeholder="Jane Smith" autocomplete="name"></label></div>
         <div class="field"><label>Your email<input id="coEmail" type="email" required maxlength="120" placeholder="jane@example.com" autocomplete="email"></label></div>
@@ -403,10 +408,10 @@ function openOrderModal() {
       <div class="field"><label>Mailing address <span style="font-weight:400;color:var(--muted)">(optional)</span><input id="coAddress" maxlength="200" autocomplete="street-address"></label></div>
       <div class="field"><label>Phone <span style="font-weight:400;color:var(--muted)">(optional)</span><input id="coPhone" type="tel" maxlength="30" autocomplete="tel"></label></div>
       <div class="field style-picker" id="coStyleField">
-        <label for="coStyleBtn">Demo or design style you like</label>
+        <span class="sp-label" id="coStyleLbl">Demo or design style you like</span>
         <input type="hidden" id="coStyle">
-        <button type="button" class="sp-btn" id="coStyleBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="coStyleList">
-          <span class="sp-val sp-placeholder">Choose a style&hellip;</span><span class="sp-chev" aria-hidden="true"></span>
+        <button type="button" class="sp-btn" id="coStyleBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="coStyleList" aria-labelledby="coStyleLbl coStyleVal">
+          <span class="sp-val sp-placeholder" id="coStyleVal">Choose a style&hellip;</span><span class="sp-chev" aria-hidden="true"></span>
         </button>
         <ul class="sp-list" id="coStyleList" role="listbox" aria-label="Demo or design style" hidden>${styleOptionsHTML()}</ul>
       </div>
@@ -423,8 +428,9 @@ function openOrderModal() {
       <div class="field"><label>Type your full name as your signature<input id="coSignature" required maxlength="60"></label></div></div>` : ""}
       <div class="co-pay"><button class="btn btn-primary btn-block" id="coPayBtn" type="submit">Continue to payment →</button></div>
     </form>
-    <p class="co-note" id="coNote" role="status">No HST.${isProject ? "" : ` <a href="#policies" class="coPolicies">Refund policy</a>.`}</p>`;
+    <p class="co-note" id="coNote" role="status">No HST is charged. <a href="refund-policy.html">Refund Policy</a> · <a href="privacy.html">Privacy Policy</a></p>`;
 
+  window.PSFormConsent?.init();
   if (isProject) initStylePicker();
 
   // Personal-purpose buyers send a request only: no online acceptance or payment
@@ -452,7 +458,7 @@ function openOrderModal() {
     if (isProject) {
       const missing = ["coStyle", ...(personal ? [] : ["coSignature"])].find((id) => !val(id));
       if (missing) {
-        if (missing === "coStyle") { $("coStyleBtn").classList.add("invalid"); $("coStyleBtn").focus(); }
+        if (missing === "coStyle") { $("coStyleBtn").classList.add("invalid"); $("coStyleBtn").setAttribute("aria-invalid", "true"); $("coStyleBtn").focus(); toast("Please choose a demo or design style."); return; }
         else $(missing).focus();
         toast("Please complete all required fields."); return;
       }
@@ -478,13 +484,13 @@ function openOrderModal() {
     }
     cart = []; saveCart(); updateCartCount(); renderCartItems();
     if (personal) {
-      $("checkoutBody").innerHTML = `<div class="co-head"><p class="pay-eyebrow">Request ${esc(orderNumber)}</p><h3>Request sent</h3><p class="muted">Nothing has been charged. I'll email you the agreement to review, usually within 1–2 business days.</p></div>`;
+      $("checkoutBody").innerHTML = `<div class="co-head"><p class="pay-eyebrow">Request ${esc(orderNumber)}</p><h3 id="coTitle" tabindex="-1">Request sent</h3><p class="muted">Nothing has been charged. I'll email you the agreement to review, usually within 1–2 business days.</p></div>`;
+      $("coTitle").focus();
       return;
     }
     showPaymentStep({ orderNumber, email, dueNow, isProject, payLink, summary });
   });
 
-  $("checkoutBody").querySelector(".coPolicies")?.addEventListener("click", closeCheckout);
   openModal();
 }
 
@@ -501,12 +507,12 @@ function showPaymentStep({ orderNumber, email, dueNow, isProject, payLink, summa
     <div class="pay-card">
       <div class="pay-amount"><span>Amount due${isProject ? "" : " monthly"}</span><b>${money(dueNow)} <small>CAD</small></b></div>
     </div>
-    <a class="btn btn-primary btn-block" href="${esc(url)}" target="_blank" rel="noopener">Pay securely with Stripe →</a>
+    <a class="btn btn-primary btn-block" href="${esc(url)}" target="_blank" rel="noopener">Pay securely with Stripe <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
     ${isProject ? `<p class="co-note"><a id="coCopy" href="data:text/plain;charset=utf-8,${encodeURIComponent(summary)}" download="${esc(orderNumber)}.txt">Download your order record</a> · <a href="${CONFIG.agreementUrl}" target="_blank" rel="noopener">Save a copy of the agreement</a></p>` : ""}
     <p class="co-note">Payment opens on Stripe in a new tab. Your card details are never entered on this site.</p>
-    <p class="co-note">Questions before paying? Email <a href="mailto:josh@powerstudiostorefront.com?subject=Order%20${esc(orderNumber)}">josh@powerstudiostorefront.com</a>. See the <a href="#policies" class="coPolicies">refund policy</a>.</p>`;
-
-  $("checkoutBody").querySelector(".coPolicies").addEventListener("click", closeCheckout);
+    <p class="co-note">Questions before paying? Email <a href="mailto:josh@powerstudiostorefront.com?subject=Order%20${esc(orderNumber)}">josh@powerstudiostorefront.com</a>. See the <a href="refund-policy.html">Refund Policy</a>.</p>`;
+  $("checkoutBody").querySelector("h3")?.setAttribute("id", "coTitle");
+  $("checkoutBody").querySelector(".btn-primary")?.focus();
 }
 
 /* =====================================================================
@@ -527,6 +533,7 @@ function renderWork() {
         <p>${esc(p.desc)}</p>
         <div class="work-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
       </div>
+      <span class="sr-only">(opens in a new tab)</span>
     </a>`;
   }).join("") + `
     <div class="work-soon"><div><b>Your industry next?</b>More demos on the way — or tell me what you need and I'll build it.</div></div>`;
@@ -662,6 +669,7 @@ $("contactForm").addEventListener("submit", async (e) => {
     return;
   }
 
+  window.PSFormConsent?.stamp(fd, form);  // timestamped privacy consent record
   fd.append("access_key", CONFIG.web3formsKey);
   fd.append("subject", `🔔 NEW LEAD — ${fd.get("name") || "website"} (Power Studio Storefront)`);
   fd.append("from_name", "Power Studio Storefront");
@@ -696,19 +704,26 @@ $("contactForm").addEventListener("submit", async (e) => {
    Mobile nav + misc
    ===================================================================== */
 const navToggle = $("navToggle"), navLinks = $("navLinks");
-navToggle.addEventListener("click", () => { const o = navLinks.classList.toggle("open"); navToggle.setAttribute("aria-expanded", o); });
-navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("open")));
+const closeNav = () => { navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); };
+navToggle.addEventListener("click", () => { const o = navLinks.classList.toggle("open"); navToggle.setAttribute("aria-expanded", String(o)); });
+navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && navLinks.classList.contains("open")) { closeNav(); navToggle.focus(); }
+});
 
 document.querySelectorAll(".brand").forEach((b) =>
   b.addEventListener("click", (e) => {
     e.preventDefault();
-    navLinks.classList.remove("open");
+    closeNav();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }));
 
 let toastTimer;
 function toast(msg) {
   const t = $("toast"); t.textContent = msg; t.hidden = false;
+  // Screen readers hear the same message through a live region that is always present
+  const live = $("srLive");
+  if (live) { live.textContent = ""; setTimeout(() => (live.textContent = msg), 50); }
   requestAnimationFrame(() => t.classList.add("show"));
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.classList.remove("show"); setTimeout(() => (t.hidden = true), 250); }, 3000);

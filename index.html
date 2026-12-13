@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,6 +29,7 @@
     <meta name="twitter:image" content="https://powerstudiostorefront.com/assets/share-card.jpg">
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="consent.css">
 
     <!-- Local-business structured data for Google local search -->
     <script type="application/ld+json">
@@ -48,6 +49,7 @@
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -55,7 +57,7 @@
                 <span class="brand-mark" aria-hidden="true">◆</span>
                 <span class="brand-name">Power<span>Studio</span></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">&#9776;</span></button>
             <nav class="nav-links" id="navLinks" aria-label="Primary">
                 <a href="#work">Websites</a>
                 <a href="#pricing">Pricing</a>
@@ -63,7 +65,7 @@
                 <a href="#contact">Contact</a>
             </nav>
             <a class="btn btn-primary btn-sm header-cta" href="#contact">Start a project</a>
-            <button class="cart-btn" id="cartBtn" aria-label="View cart">
+            <button class="cart-btn" id="cartBtn" type="button" aria-label="View cart (0 items)" aria-haspopup="dialog" aria-controls="cartDrawer">
                 <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg>
                 <span class="cart-btn-label">Cart</span>
                 <span class="cart-badge" id="cartBadge" hidden>0</span>
@@ -71,11 +73,12 @@
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
     <!-- ===== Hero ===== -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-h">
         <div class="wrap hero-inner">
             <p class="eyebrow">Web design &amp; development · Hamilton &amp; the Greater Toronto Area</p>
-            <h1>Custom websites that attract clients — and are built to last.</h1>
+            <h1 id="hero-h">Custom websites that attract clients — and are built to last.</h1>
             <p class="tagline-line">For small businesses, content creators, professionals, and freelancers.</p>
             <p class="lede">I build fast, modern websites for local businesses, content creators, professionals, and freelancers in Hamilton and the Greater Toronto Area. Designed around your business and ready for any screen.</p>
             <div class="hero-actions">
@@ -91,7 +94,7 @@
     </section>
 
     <!-- ===== Differentiator strip ===== -->
-    <section class="strip">
+    <section class="strip" aria-label="Why work with me">
         <div class="wrap strip-inner">
             <div class="strip-item"><b>Design + build</b><small>One developer handles design and build, from planning to launch.</small></div>
             <div class="strip-item"><b>One flat price</b><small>$699 for any demo style. No surprise invoices.</small></div>
@@ -171,13 +174,13 @@
                     <h3 style="font-size:1.05rem;margin:0 0 8px">What&rsquo;s not included</h3>
                     <ul style="margin:0;padding-left:1.1rem;line-height:1.7">
                         <li>Online stores with live payments, customer accounts, or databases (quoted separately)</li>
-                        <li>Logo design or photography</li>
+                        <li>Logo design or custom graphics</li>
                         <li>Extra pages ($99 each) or copywriting ($69 per page) &mdash; available as add-ons</li>
                         <li>Domain fees (about $30/yr), paid by you at cost</li>
                     </ul>
                 </div>
             </div>
-            <p class="pricing-foot">Full terms: <a href="agreement.html" target="_blank" rel="noopener">Website Design Agreement</a> (printable as a PDF). You review and accept it before paying.</p>
+            <p class="pricing-foot">Full terms: <a href="agreement.html">Website Design Agreement</a> (printable as a PDF). You review and accept it before paying.</p>
 
             <div class="addons">
                 <h3>Optional add-ons</h3>
@@ -198,10 +201,10 @@
     </section>
 
     <!-- ===== Process ===== -->
-    <section class="section section-alt">
+    <section class="section section-alt" aria-labelledby="process-h">
         <div class="wrap">
             <div class="section-head">
-                <h2>How it works</h2>
+                <h2 id="process-h">How it works</h2>
                 <p>Simple, fast, and friendly — from first email to launch.</p>
             </div>
             <ol class="process-steps">
@@ -242,14 +245,15 @@
                     <li><b>Based in</b>Hamilton, Ontario · Serving the Greater Toronto Area</li>
                 </ul>
             </div>
-            <form class="contact-form" id="contactForm">
+            <form class="contact-form" id="contactForm" aria-label="Project request" data-consent-purpose="reply to my project request and send me a quote">
                 <!-- Honeypot: hidden from people, bots fill it → Web3Forms rejects the spam -->
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
+                <p class="form-req-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
                 <div class="field-row">
-                    <div class="field"><label>Name<input name="name" required></label></div>
-                    <div class="field"><label>Email<input type="email" name="email" required></label></div>
+                    <div class="field"><label>Name <span class="req" aria-hidden="true">*</span><input name="name" required autocomplete="name" maxlength="80"></label></div>
+                    <div class="field"><label>Email <span class="req" aria-hidden="true">*</span><input type="email" name="email" required autocomplete="email" maxlength="120"></label></div>
                 </div>
-                <div class="field"><label>Business / project<input name="business"></label></div>
+                <div class="field"><label>Business or project <span class="opt">(optional)</span><input name="business" autocomplete="organization" maxlength="100"></label></div>
                 <div class="field-row">
                     <div class="field"><label>Interested in<select name="package" id="contactPackage">
                         <option>Not sure yet</option>
@@ -257,7 +261,7 @@
                         <option>Care plan</option>
                     </select></label></div>
                 </div>
-                <div class="field"><label>Which demo inspired you? <small style="font-weight:400;color:var(--muted)">(optional)</small><select name="inspiration">
+                <div class="field"><label>Which demo inspired you? <span class="opt">(optional)</span><select name="inspiration">
                         <option value="">— Pick one if any caught your eye —</option>
                         <option>Fitness Studio</option>
                         <option>Tattoo Studio</option>
@@ -273,9 +277,9 @@
                         <option>Car Dealership</option>
                         <option>None — I have my own vision</option>
                     </select></label></div>
-                <div class="field"><label>Project details<textarea name="message" rows="3" placeholder="What do you do, and what do you need?"></textarea></label></div>
+                <div class="field"><label>Project details <span class="opt">(optional)</span><textarea name="message" rows="4" maxlength="2000" placeholder="What do you do, and what do you need?"></textarea></label></div>
                 <button type="submit" class="btn btn-primary btn-block">Send project request</button>
-                <p class="fineprint" id="contactNote">I only use your details to reply about your project — no spam, ever.</p>
+                <p class="fineprint" id="contactNote" role="status">I only use your details to reply about your project — no spam, ever.</p>
             </form>
         </div>
     </section>
@@ -301,9 +305,11 @@
                     <p>All payments are processed securely through <b>Stripe</b>, and your card details are never collected or stored on this site. A $99 non-refundable deposit is required to begin, with the remaining balance due before launch. Care plans are billed monthly and may be cancelled at any time. A receipt is emailed for your records, and any approved refund is returned to your original payment method. Ownership of your website and domain transfers to you once your project is paid in full. For questions, email <a href="mailto:josh@powerstudiostorefront.com">josh@powerstudiostorefront.com</a>.</p>
                 </div>
             </div>
-            <p class="pricing-foot" style="text-align:center;margin-top:24px">The complete terms are in the <a href="agreement.html" target="_blank" rel="noopener">Website Design Agreement</a>, covering scope, timeline, revisions, payment, cancellation, and ownership.</p>
+            <p class="pricing-foot" style="text-align:center;margin-top:24px">See also the <a href="refund-policy.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. The complete terms are in the <a href="agreement.html">Website Design Agreement</a>, covering scope, timeline, revisions, payment, cancellation, and ownership.</p>
         </div>
     </section>
+
+    </main>
 
     <!-- ===== Footer ===== -->
     <footer class="site-footer">
@@ -312,9 +318,9 @@
                 <a href="#top" class="brand brand--footer"><span class="brand-mark" aria-hidden="true">◆</span><span class="brand-name">Power<span>Studio</span></span></a>
                 <p class="muted">Web design &amp; development for<br>Hamilton businesses.</p>
             </div>
-            <div><h4>Studio</h4><p class="muted"><a href="#work">Work</a><br><a href="#pricing">Pricing</a><br><a href="#contact">Start a project</a></p></div>
-            <div><h4>Contact</h4><p class="muted"><a href="mailto:josh@powerstudiostorefront.com">josh@powerstudiostorefront.com</a><br>Hamilton, Ontario</p></div>
-            <div><h4>Legal</h4><p class="muted"><a href="#policies">Deposits &amp; refunds</a><br><a href="#policies">Pricing &amp; taxes</a><br><a href="#policies">Payments &amp; terms</a><br><a href="agreement.html" target="_blank" rel="noopener">Website Design Agreement</a></p></div>
+            <nav aria-labelledby="f-studio"><h2 class="footer-h" id="f-studio">Studio</h2><ul class="footer-links"><li><a href="#work">Websites</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li><li><a href="#contact">Start a project</a></li></ul></nav>
+            <div><h2 class="footer-h">Contact</h2><ul class="footer-links"><li><a href="mailto:josh@powerstudiostorefront.com">josh@powerstudiostorefront.com</a></li><li class="muted">Hamilton, Ontario</li></ul></div>
+            <nav aria-labelledby="f-legal"><h2 class="footer-h" id="f-legal">Legal</h2><ul class="footer-links"><li><a href="agreement.html">Website Design Agreement</a></li><li><a href="refund-policy.html">Refund Policy</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></nav>
         </div>
         <div class="wrap footer-bottom">
             <small>&copy; <span id="year"></span> Power Studio · Hamilton, Ontario. Serving the Greater Toronto Area.</small>
@@ -322,26 +328,27 @@
     </footer>
 
     <!-- ===== Checkout / deposit modal ===== -->
-    <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal" id="checkoutModal" aria-hidden="true" data-ps-dialog>
         <div class="modal-card">
-            <button class="icon-btn modal-close" id="checkoutClose" aria-label="Close">&times;</button>
+            <button type="button" class="icon-btn modal-close" id="checkoutClose" aria-label="Close checkout"><span aria-hidden="true">&times;</span></button>
             <div id="checkoutBody"></div>
         </div>
     </div>
 
     <!-- ===== Toast ===== -->
-    <div class="toast" id="toast" hidden></div>
+    <div class="toast" id="toast" hidden aria-hidden="true"></div>
+    <div class="sr-only" id="srLive" role="status" aria-live="polite"></div>
 
     <!-- ===== Cart drawer ===== -->
     <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
-    <aside class="cart-drawer" id="cartDrawer" aria-label="Your cart" aria-hidden="true">
+    <div class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true" data-ps-dialog>
         <div class="cart-header">
-            <h2 class="cart-title">Your cart</h2>
-            <button class="icon-btn cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            <h2 class="cart-title" id="cartTitle">Your cart</h2>
+            <button type="button" class="icon-btn cart-close" id="cartClose" aria-label="Close cart"><span aria-hidden="true">&times;</span></button>
         </div>
         <div class="cart-body">
             <div class="cart-empty" id="cartEmpty">
-                <span class="cart-empty-icon">◆</span>
+                <span class="cart-empty-icon" aria-hidden="true">◆</span>
                 <p>Your cart is empty</p>
                 <p class="muted">Add the website package, an add-on, or a care plan.</p>
             </div>
@@ -349,12 +356,15 @@
         </div>
         <div class="cart-footer" id="cartFooter" hidden>
             <div class="cart-totals" id="cartTotals"></div>
-            <button class="btn btn-primary btn-block" id="cartCheckoutBtn" data-mode="order">Checkout</button>
+            <button type="button" class="btn btn-primary btn-block" id="cartCheckoutBtn" data-mode="order">Checkout</button>
             <p class="cart-checkout-note" id="cartCheckoutNote"></p>
             <p class="co-or">Questions? <a href="#contact" id="cartConsultLink">Email me →</a></p>
         </div>
-    </aside>
+    </div>
 
+    <script>window.PS_CONSENT = { businessName: "Power Studio", privacyUrl: "privacy.html" };</script>
+    <script src="form-consent.js" defer></script>
+    <script src="dialog-a11y.js" defer></script>
     <script src="app.js" defer></script>
 </body>
 </html>
