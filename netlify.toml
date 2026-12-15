@@ -15,3 +15,22 @@
   to = "https://powerstudiostorefront.com/:splat"
   status = 301
   force = true
+
+# Security headers for every page. script-src has no 'unsafe-inline' — every
+# page's JS lives in external files (app.js, form-consent.js, dialog-a11y.js,
+# agreement.js, year.js, config.js) and the one onerror="" fallback attribute
+# was moved into app.js as an addEventListener. style-src keeps 'unsafe-inline'
+# because the site uses inline style="" attributes and two small inline
+# <style> blocks (agreement.html, thank-you.html) throughout — rewriting all
+# of those into classes isn't worth the risk for a static site with no build
+# step. connect-src allows api.web3forms.com for the contact/order forms.
+# Stripe Payment Links are plain <a> navigations, not fetches/frames, so they
+# need no CSP allowance.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()"

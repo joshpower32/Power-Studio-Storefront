@@ -524,7 +524,7 @@ function renderWork() {
     // Static screenshots load instantly; the live demo opens when a card is clicked.
     // (Loading 12 live demo sites inside iframes made the page heavy, especially on phones.)
     const img = p.image || `assets/previews/${p.id}.jpg`;
-    const thumb = `<img src="${esc(img)}" alt="Preview of the ${esc(p.name)} demo site" width="640" height="400" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block" onerror="this.outerHTML=this.dataset.fallback" data-fallback="${esc(gradientSVG(i + 1))}">`;
+    const thumb = `<img src="${esc(img)}" alt="Preview of the ${esc(p.name)} demo site" width="640" height="400" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block" data-fallback="${esc(gradientSVG(i + 1))}">`;
     return `
     <a class="work-card" href="${esc(p.url)}" target="_blank" rel="noopener">
       <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">${esc(host)}</span></div>
@@ -537,6 +537,12 @@ function renderWork() {
     </a>`;
   }).join("") + `
     <div class="work-soon"><div><b>Your industry next?</b>More demos on the way — or tell me what you need and I'll build it.</div></div>`;
+
+  // CSP has no 'unsafe-inline' for scripts, so the fallback-on-error swap is
+  // wired up here instead of an onerror="" attribute on each <img>.
+  $("workGrid").querySelectorAll("img[data-fallback]").forEach((img) => {
+    img.addEventListener("error", () => { img.outerHTML = img.dataset.fallback; }, { once: true });
+  });
 }
 
 /* =====================================================================
