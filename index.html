@@ -28,6 +28,7 @@
     <meta name="twitter:description" content="Fast, modern, custom-built websites for local businesses across Hamilton &amp; the Greater Toronto Area.">
     <meta name="twitter:image" content="https://powerstudiostorefront.com/assets/share-card.jpg">
 
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="consent.css">
 
@@ -76,16 +77,17 @@
     <main id="main" tabindex="-1">
     <!-- ===== Hero ===== -->
     <section class="hero" aria-labelledby="hero-h">
+        <canvas class="hero-scene" id="heroScene" aria-hidden="true"></canvas>
         <div class="wrap hero-inner">
-            <p class="eyebrow">Web design &amp; development · Hamilton &amp; the Greater Toronto Area</p>
-            <h1 id="hero-h">Custom websites for Hamilton businesses that attract clients — and are built to last.</h1>
-            <p class="tagline-line">For small businesses, content creators, professionals, and freelancers.</p>
-            <p class="lede">I build fast, modern websites for local businesses, content creators, professionals, and freelancers in Hamilton and the Greater Toronto Area. Designed around your business and ready for any screen.</p>
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="#pricing">See pricing</a>
-                <a class="btn btn-outline" href="#work">View live demos</a>
+            <p class="eyebrow" data-fx>Web design &amp; development · Hamilton &amp; the Greater Toronto Area</p>
+            <h1 id="hero-h" data-fx data-fx-delay="80">Custom websites for Hamilton businesses that attract clients — and are built to last.</h1>
+            <p class="tagline-line" data-fx data-fx-delay="140">For small businesses, content creators, professionals, and freelancers.</p>
+            <p class="lede" data-fx data-fx-delay="200">I build fast, modern websites for local businesses, content creators, professionals, and freelancers in Hamilton and the Greater Toronto Area. Designed around your business and ready for any screen.</p>
+            <div class="hero-actions" data-fx data-fx-delay="260">
+                <a class="btn btn-primary" href="#pricing" data-magnetic>See pricing</a>
+                <a class="btn btn-outline" href="#work" data-magnetic>View live demos</a>
             </div>
-            <div class="hero-diff">
+            <div class="hero-diff" data-fx data-fx-delay="320">
                 <span>◆ Clear, fixed pricing</span>
                 <span>◆ Mobile-friendly builds</span>
                 <span>◆ Optional ongoing support</span>
@@ -96,33 +98,33 @@
     <!-- ===== Differentiator strip ===== -->
     <section class="strip" aria-label="Why work with me">
         <div class="wrap strip-inner">
-            <div class="strip-item"><b>Design + build</b><small>One developer handles design and build, from planning to launch.</small></div>
-            <div class="strip-item"><b>One flat price</b><small>$699 for any demo style. No surprise invoices.</small></div>
-            <div class="strip-item"><b>You own it</b><small>Your site, code, and domain are yours once paid in full — no platform lock-in, no forever fees.</small></div>
-            <div class="strip-item"><b>Ongoing care</b><small>Optional monthly plans so your site stays fresh and fast.</small></div>
+            <div class="strip-item" data-fx><b>Design + build</b><small>One developer handles design and build, from planning to launch.</small></div>
+            <div class="strip-item" data-fx data-fx-delay="80"><b>One flat price</b><small>$699 for any demo style. No surprise invoices.</small></div>
+            <div class="strip-item" data-fx data-fx-delay="160"><b>You own it</b><small>Your site, code, and domain are yours once paid in full — no platform lock-in, no forever fees.</small></div>
+            <div class="strip-item" data-fx data-fx-delay="240"><b>Ongoing care</b><small>Optional monthly plans so your site stays fresh and fast.</small></div>
         </div>
     </section>
 
     <!-- ===== Work / demos ===== -->
     <section id="work" class="section">
         <div class="wrap">
-            <div class="section-head">
+            <div class="section-head" data-fx>
                 <h2>Websites I can build for you</h2>
                 <p>Live, working demo sites — each one can be fully personalised with your brand and content. Click any to explore it.</p>
             </div>
-            <div class="work-grid" id="workGrid"></div>
+            <div class="work-grid" id="workGrid" data-fx></div>
         </div>
     </section>
 
     <!-- ===== Why not DIY? comparison ===== -->
     <section id="why" class="section section-alt">
         <div class="wrap">
-            <div class="section-head">
+            <div class="section-head" data-fx>
                 <h2>Why not just build it yourself?</h2>
                 <p>Website builders look cheap — until you add up your nights, weekends, and the monthly fees. Here’s the honest difference.</p>
             </div>
             <div class="compare-grid">
-                <div class="compare-card compare-diy">
+                <div class="compare-card compare-diy" data-fx>
                     <h3>Going it alone with a site builder</h3>
                     <ul>
                         <li>You build and maintain it — on top of actually running your business</li>
@@ -132,7 +134,7 @@
                         <li>SEO, speed, and updates are all on you</li>
                     </ul>
                 </div>
-                <div class="compare-card compare-you">
+                <div class="compare-card compare-you" data-fx data-fx-delay="120">
                     <span class="compare-tag">With Power Studio</span>
                     <h3>A local developer builds it for you</h3>
                     <ul>
@@ -151,11 +153,11 @@
     <!-- ===== Pricing: website packages ===== -->
     <section id="pricing" class="section">
         <div class="wrap">
-            <div class="section-head">
+            <div class="section-head" data-fx>
                 <h2>Simple website pricing</h2>
                 <p>One price for any website style. Pay a $99 non-refundable deposit to start and the rest before launch.</p>
             </div>
-            <div class="package-grid" id="packageGrid"></div>
+            <div class="package-grid" id="packageGrid" data-fx></div>
             <p class="pricing-foot">All prices in CAD. Online stores with live payments, customer accounts, and databases are quoted separately.<br>Domain fees are paid by you (about $30/yr for a .com), registered in your name. Stripe charges its own card fees. <a href="#contact">Email me with your questions.</a></p>
 
             <div class="scope-note" style="max-width:860px;margin:28px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;text-align:left">
@@ -192,26 +194,26 @@
     <!-- ===== Care plans ===== -->
     <section id="care" class="section section-alt">
         <div class="wrap">
-            <div class="section-head">
+            <div class="section-head" data-fx>
                 <h2>Monthly care plans</h2>
                 <p>Optional — keep your site updated, secure, and looking sharp without lifting a finger. Cancel anytime.</p>
             </div>
-            <div class="care-grid" id="careGrid"></div>
+            <div class="care-grid" id="careGrid" data-fx></div>
         </div>
     </section>
 
     <!-- ===== Process ===== -->
     <section class="section section-alt" aria-labelledby="process-h">
         <div class="wrap">
-            <div class="section-head">
+            <div class="section-head" data-fx>
                 <h2 id="process-h">How it works</h2>
                 <p>Simple, fast, and friendly — from first email to launch.</p>
             </div>
             <ol class="process-steps">
-                <li><span class="step-num">1</span><h3>Order or enquire</h3><p>Order online or email me your questions. Pay a $99 non-refundable deposit through Stripe to reserve your spot.</p></li>
-                <li><span class="step-num">2</span><h3>Share your brief</h3><p>Send me your brand, content, and goals. I plan the site around them.</p></li>
-                <li><span class="step-num">3</span><h3>Design &amp; build</h3><p>I design and develop your site, with updates along the way.</p></li>
-                <li><span class="step-num">4</span><h3>Launch</h3><p>I walk you through the finished site, connect your domain, and take it live. Add a care plan to keep it humming.</p></li>
+                <li data-fx><span class="step-num">1</span><h3>Order or enquire</h3><p>Order online or email me your questions. Pay a $99 non-refundable deposit through Stripe to reserve your spot.</p></li>
+                <li data-fx data-fx-delay="80"><span class="step-num">2</span><h3>Share your brief</h3><p>Send me your brand, content, and goals. I plan the site around them.</p></li>
+                <li data-fx data-fx-delay="160"><span class="step-num">3</span><h3>Design &amp; build</h3><p>I design and develop your site, with updates along the way.</p></li>
+                <li data-fx data-fx-delay="240"><span class="step-num">4</span><h3>Launch</h3><p>I walk you through the finished site, connect your domain, and take it live. Add a care plan to keep it humming.</p></li>
             </ol>
         </div>
     </section>
@@ -219,10 +221,10 @@
     <!-- ===== About ===== -->
     <section id="about" class="section">
         <div class="wrap about-grid">
-            <figure class="about-portrait">
+            <figure class="about-portrait" data-fx>
                 <img src="assets/joshua-portrait.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Joshua Power, founder of Power Studio">
             </figure>
-            <div class="about-copy">
+            <div class="about-copy" data-fx data-fx-delay="120">
                 <p class="eyebrow">About</p>
                 <h2>Hi, I’m Joshua.</h2>
                 <p>I’m a Hamilton-based web developer, and I run Power Studio on my own. When you work with me, the person you email is the person who plans, designs, and builds your site, from the first conversation to launch day.</p>
@@ -237,7 +239,7 @@
     <!-- ===== Contact ===== -->
     <section id="contact" class="section section-dark">
         <div class="wrap contact-grid">
-            <div class="contact-info">
+            <div class="contact-info" data-fx>
                 <h2>Start your project</h2>
                 <p>Tell me about your business and what you need. I reply within 1–2 business days with ideas and a clear quote — no pressure. Reach me by email or with the form below.</p>
                 <ul class="contact-list">
@@ -245,7 +247,7 @@
                     <li><b>Based in</b>Hamilton, Ontario · Serving the Greater Toronto Area</li>
                 </ul>
             </div>
-            <form class="contact-form" id="contactForm" aria-label="Project request" data-consent-purpose="reply to my project request and send me a quote">
+            <form class="contact-form" id="contactForm" aria-label="Project request" data-consent-purpose="reply to my project request and send me a quote" data-fx data-fx-delay="120">
                 <!-- Honeypot: hidden from people, bots fill it → Web3Forms rejects the spam -->
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
                 <p class="form-req-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
@@ -287,20 +289,20 @@
     <!-- ===== Policies (refunds / taxes / terms) ===== -->
     <section id="policies" class="section section-alt">
         <div class="wrap">
-            <div class="section-head">
+            <div class="section-head" data-fx>
                 <h2>Policies &amp; the fine print</h2>
                 <p>Clear terms so you know exactly how working together — and paying — works.</p>
             </div>
             <div class="policy-grid">
-                <div class="policy-card">
+                <div class="policy-card" data-fx>
                     <h3>Deposits &amp; refunds</h3>
                     <p>The $99 deposit reserves your place in my schedule and is credited toward your project total. It is <b>non-refundable</b>, as it covers the planning, scheduling, and development time committed to your project. If I cancel or am unable to deliver your project, your deposit is refunded in full. Refund requests for other payments are reviewed case by case, based on the work completed. Nothing in this policy limits your rights under Ontario consumer protection law.</p>
                 </div>
-                <div class="policy-card">
+                <div class="policy-card" data-fx data-fx-delay="80">
                     <h3>Pricing &amp; taxes</h3>
                     <p>All prices are in Canadian dollars (CAD). As a small Hamilton-based business under the CRA small-supplier threshold, <b>HST is not currently charged</b> on these prices. If that changes, applicable HST (13% in Ontario) will be shown clearly before you pay. Domain registration and third-party fees are billed at cost.</p>
                 </div>
-                <div class="policy-card">
+                <div class="policy-card" data-fx data-fx-delay="160">
                     <h3>Payments &amp; terms</h3>
                     <p>All payments are processed securely through <b>Stripe</b>, and your card details are never collected or stored on this site. A $99 non-refundable deposit is required to begin, with the remaining balance due before launch. Care plans are billed monthly and may be cancelled at any time. A receipt is emailed for your records, and any approved refund is returned to your original payment method. Ownership of your website and domain transfers to you once your project is paid in full. For questions, email <a href="mailto:josh@powerstudiostorefront.com">josh@powerstudiostorefront.com</a>.</p>
                 </div>
@@ -366,5 +368,7 @@
     <script src="form-consent.js" defer></script>
     <script src="dialog-a11y.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="hero-scene.js" defer></script>
+    <script src="fx.js" defer></script>
 </body>
 </html>

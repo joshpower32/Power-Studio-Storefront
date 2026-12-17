@@ -18,7 +18,7 @@
     --brand-dark: #b9863a;
     --brand-soft: rgba(212, 162, 78, .14);
 
-    --font-head: Georgia, "Times New Roman", serif;
+    --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
     --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
     --radius: 14px;
@@ -54,7 +54,8 @@ em { color: var(--brand); font-style: italic; }
 .icon-btn:hover { color: var(--ink); }
 
 /* ---------- Header / nav ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(15,15,19,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(15,15,19,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transition: box-shadow .2s ease, border-color .2s ease; }
+.site-header.scrolled { box-shadow: 0 10px 28px rgba(0,0,0,.35); border-bottom-color: rgba(212,162,78,.28); }
 .nav { display: flex; align-items: center; gap: 18px; height: 70px; }
 .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
@@ -71,7 +72,8 @@ em { color: var(--brand); font-style: italic; }
 .hero { position: relative; padding: 96px 0 80px; background:
     radial-gradient(120% 130% at 85% 0%, rgba(212,162,78,.16) 0%, transparent 50%),
     linear-gradient(180deg, #121217 0%, var(--bg) 100%); overflow: hidden; }
-.hero-inner { max-width: 720px; position: relative; }
+.hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero-inner { max-width: 720px; position: relative; z-index: 1; }
 .hero h1 { font-size: clamp(2.4rem, 6vw, 4.1rem); margin: 0 0 .7rem; letter-spacing: -.01em; }
 .tagline-line { font-size: 1.06rem; color: var(--brand); font-weight: 600; margin: 0 0 1rem; letter-spacing: .01em; }
 .lede { font-size: 1.22rem; color: #d6d4cd; margin: 0 0 1.8rem; max-width: 34em; }
@@ -95,8 +97,13 @@ em { color: var(--brand); font-style: italic; }
 
 /* ---------- Work / demo cards (browser frame) ---------- */
 .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 26px; }
-.work-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; display: flex; flex-direction: column; }
+.work-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; display: flex; flex-direction: column; position: relative; will-change: transform; }
 .work-card:hover { transform: translateY(-4px); border-color: var(--brand); box-shadow: var(--shadow-md); }
+/* fx.js sets an inline perspective/rotate transform on pointer move for hover-capable
+   pointers — inline style naturally overrides the translateY rule above. */
+.work-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+    background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), rgba(212,162,78,.16), transparent 60%); }
+.work-card:hover::after { opacity: 1; }
 .browser-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
 .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a44; display: block; }
 .browser-bar i:nth-child(1) { background: #e0656b; } .browser-bar i:nth-child(2) { background: #e3b04b; } .browser-bar i:nth-child(3) { background: #5fb573; }
@@ -468,6 +475,11 @@ em { color: var(--brand); font-style: italic; }
 .pay-amount { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0; }
 .pay-amount b { color: var(--brand); font-family: var(--font-head); font-size: 1.7rem; }
 .pay-amount small { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Premium motion (fx.js) ---------- */
+[data-fx] { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; transition-delay: var(--fx-delay, 0ms); }
+[data-fx].fx-in { opacity: 1; transform: translateY(0); }
+[data-magnetic] { transition: transform .15s ease-out; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
