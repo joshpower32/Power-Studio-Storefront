@@ -56,7 +56,7 @@ def page(filename, title, summary, sections):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{e(title)} — Power Studio</title>
     <meta name="description" content="{e(title)} for Power Studio, web design and development in Hamilton, Ontario.">
-    <meta name="theme-color" content="#16181d">
+    <meta name="theme-color" content="#17171d">
     <link rel="canonical" href="https://powerstudiostorefront.com/{filename}">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="legal.css">
