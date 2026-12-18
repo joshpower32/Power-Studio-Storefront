@@ -526,7 +526,7 @@ function renderWork() {
     const img = p.image || `assets/previews/${p.id}.jpg`;
     const thumb = `<img src="${esc(img)}" alt="Preview of the ${esc(p.name)} demo site" width="640" height="400" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block" data-fallback="${esc(gradientSVG(i + 1))}">`;
     return `
-    <a class="work-card" href="${esc(p.url)}" target="_blank" rel="noopener" data-tilt>
+    <a class="work-card" href="${esc(p.url)}" target="_blank" rel="noopener">
       <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">${esc(host)}</span></div>
       <div class="work-media" data-k="work${p.id}">${thumb}<span class="work-tagline"><b>${esc(p.name)}</b></span></div>
       <div class="work-body">

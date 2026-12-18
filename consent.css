@@ -3,16 +3,16 @@
    Theme values come from site.json (filled in by build.py).
    ===================================================================== */
 :root {
-    --cc-bg: #17171d;
-    --cc-ink: #f4f2ec;
-    --cc-muted: #a2a1ac;
-    --cc-line: #2b2b34;
-    --cc-brand: #d4a24e;
-    --cc-on-brand: #14110a;
-    --cc-focus: #e0b566;
-    --cc-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --cc-bg: #1d2026;
+    --cc-ink: #ffffff;
+    --cc-muted: #b9b6ad;
+    --cc-line: rgba(255, 255, 255, .14);
+    --cc-brand: #c84c27;
+    --cc-on-brand: #ffffff;
+    --cc-focus: #e2764a;
+    --cc-font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --cc-radius: 14px;
-    --cc-form-accent: #d4a24e;
+    --cc-form-accent: #c84c27;
     --cc-form-error: #ff8a80;
 }
 

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Power Studio — Web Design &amp; Development for Hamilton Businesses</title>
     <meta name="description" content="Custom website design and development for local small businesses, professionals, and freelancers across Hamilton and the Greater Toronto Area. Browse packages, see live demos, and start your project.">
+    <meta name="theme-color" content="#16181d">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -52,7 +53,7 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- ===== Header / Nav ===== -->
-    <header class="site-header" id="top">
+    <header class="site-header zone-dark" id="top">
         <div class="wrap nav">
             <a href="#top" class="brand">
                 <span class="brand-mark" aria-hidden="true">◆</span>
@@ -75,55 +76,53 @@
 
     <main id="main" tabindex="-1">
     <!-- ===== Hero ===== -->
-    <section class="hero" aria-labelledby="hero-h">
-        <canvas class="hero-scene" id="heroScene" aria-hidden="true"></canvas>
+    <section class="hero zone-dark" aria-labelledby="hero-h">
         <div class="wrap hero-inner">
-            <p class="eyebrow" data-fx>Web design &amp; development · Hamilton &amp; the Greater Toronto Area</p>
-            <h1 id="hero-h" data-fx data-fx-delay="80">Custom websites for Hamilton businesses that attract clients — and are built to last.</h1>
-            <p class="tagline-line" data-fx data-fx-delay="140">For small businesses, content creators, professionals, and freelancers.</p>
-            <p class="lede" data-fx data-fx-delay="200">I build fast, modern websites for local businesses, content creators, professionals, and freelancers in Hamilton and the Greater Toronto Area. Designed around your business and ready for any screen.</p>
-            <div class="hero-actions" data-fx data-fx-delay="260">
-                <a class="btn btn-primary" href="#pricing" data-magnetic>See pricing</a>
-                <a class="btn btn-outline" href="#work" data-magnetic>View live demos</a>
+            <p class="eyebrow reveal" style="--d:0">Web design &amp; development · Hamilton &amp; the Greater Toronto Area</p>
+            <h1 id="hero-h" class="reveal" style="--d:1">Custom websites for Hamilton businesses that attract clients — and are built to last.</h1>
+            <p class="tagline-line reveal" style="--d:2">For small businesses, content creators, professionals, and freelancers.</p>
+            <div class="hero-actions reveal" style="--d:3">
+                <a class="btn btn-primary" href="#contact">Start your project</a>
+                <a class="btn btn-outline" href="#work">See live demos</a>
             </div>
-            <div class="hero-diff" data-fx data-fx-delay="320">
-                <span>◆ Clear, fixed pricing</span>
-                <span>◆ Mobile-friendly builds</span>
-                <span>◆ Optional ongoing support</span>
+            <div class="hero-diff reveal" style="--d:4">
+                <span><b>Fixed pricing</b> — $699 flat, no surprise invoices</span>
+                <span><b>You own it</b> — your code and domain, no lock-in</span>
+                <span><b>Hamilton-based</b> — direct access to the person who builds it</span>
             </div>
         </div>
     </section>
 
     <!-- ===== Differentiator strip ===== -->
-    <section class="strip" aria-label="Why work with me">
+    <section class="strip zone-dark" aria-label="Why work with me">
         <div class="wrap strip-inner">
-            <div class="strip-item" data-fx><b>Design + build</b><small>One developer handles design and build, from planning to launch.</small></div>
-            <div class="strip-item" data-fx data-fx-delay="80"><b>One flat price</b><small>$699 for any demo style. No surprise invoices.</small></div>
-            <div class="strip-item" data-fx data-fx-delay="160"><b>You own it</b><small>Your site, code, and domain are yours once paid in full — no platform lock-in, no forever fees.</small></div>
-            <div class="strip-item" data-fx data-fx-delay="240"><b>Ongoing care</b><small>Optional monthly plans so your site stays fresh and fast.</small></div>
+            <div class="strip-item"><b>Design + build</b><small>One developer handles design and build, from planning to launch.</small></div>
+            <div class="strip-item"><b>One flat price</b><small>$699 for any demo style. No surprise invoices.</small></div>
+            <div class="strip-item"><b>You own it</b><small>Your site, code, and domain are yours once paid in full — no platform lock-in, no forever fees.</small></div>
+            <div class="strip-item"><b>Ongoing care</b><small>Optional monthly plans so your site stays fresh and fast.</small></div>
         </div>
     </section>
 
     <!-- ===== Work / demos ===== -->
     <section id="work" class="section">
         <div class="wrap">
-            <div class="section-head" data-fx>
+            <div class="section-head">
                 <h2>Websites I can build for you</h2>
                 <p>Live, working demo sites — each one can be fully personalised with your brand and content. Click any to explore it.</p>
             </div>
-            <div class="work-grid" id="workGrid" data-fx></div>
+            <div class="work-grid" id="workGrid"></div>
         </div>
     </section>
 
     <!-- ===== Why not DIY? comparison ===== -->
     <section id="why" class="section section-alt">
         <div class="wrap">
-            <div class="section-head" data-fx>
+            <div class="section-head">
                 <h2>Why not just build it yourself?</h2>
                 <p>Website builders look cheap — until you add up your nights, weekends, and the monthly fees. Here’s the honest difference.</p>
             </div>
-            <div class="compare-grid">
-                <div class="compare-card compare-diy" data-fx>
+            <div class="compare-table">
+                <div class="compare-col compare-diy">
                     <h3>Going it alone with a site builder</h3>
                     <ul>
                         <li>You build and maintain it — on top of actually running your business</li>
@@ -133,7 +132,7 @@
                         <li>SEO, speed, and updates are all on you</li>
                     </ul>
                 </div>
-                <div class="compare-card compare-you" data-fx data-fx-delay="120">
+                <div class="compare-col compare-you">
                     <span class="compare-tag">With Power Studio</span>
                     <h3>A local developer builds it for you</h3>
                     <ul>
@@ -152,35 +151,36 @@
     <!-- ===== Pricing: website packages ===== -->
     <section id="pricing" class="section">
         <div class="wrap">
-            <div class="section-head" data-fx>
+            <div class="section-head">
                 <h2>Simple website pricing</h2>
                 <p>One price for any website style. Pay a $99 non-refundable deposit to start and the rest before launch.</p>
             </div>
-            <div class="package-grid" id="packageGrid" data-fx></div>
-            <p class="pricing-foot">All prices in CAD. Online stores with live payments, customer accounts, and databases are quoted separately.<br>Domain fees are paid by you (about $30/yr for a .com), registered in your name. Stripe charges its own card fees. <a href="#contact">Email me with your questions.</a></p>
-
-            <div class="scope-note" style="max-width:860px;margin:28px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;text-align:left">
-                <div>
-                    <h3 style="font-size:1.05rem;margin:0 0 8px">What&rsquo;s included in the $699 package</h3>
-                    <ul style="margin:0;padding-left:1.1rem;line-height:1.7">
-                        <li>Up to 5 pages or sections, using your branding, content, and colours</li>
-                        <li>Mobile-friendly design</li>
-                        <li>Contact or booking request form</li>
-                        <li>Basic SEO setup and free hosting setup</li>
-                        <li>2 rounds of revisions (one combined list of changes per round)</li>
-                        <li>Ownership of the finished site once paid in full</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 style="font-size:1.05rem;margin:0 0 8px">What&rsquo;s not included</h3>
-                    <ul style="margin:0;padding-left:1.1rem;line-height:1.7">
-                        <li>Online stores with live payments, customer accounts, or databases (quoted separately)</li>
-                        <li>Logo design or custom graphics</li>
-                        <li>Extra pages ($99 each) or copywriting ($69 per page) &mdash; available as add-ons</li>
-                        <li>Domain fees (about $30/yr), paid by you at cost</li>
-                    </ul>
+            <div class="pricing-layout">
+                <div class="package-grid" id="packageGrid"></div>
+                <div class="scope-note">
+                    <div>
+                        <h3>What&rsquo;s included in the $699 package</h3>
+                        <ul>
+                            <li>Up to 5 pages or sections, using your branding, content, and colours</li>
+                            <li>Mobile-friendly design</li>
+                            <li>Contact or booking request form</li>
+                            <li>Basic SEO setup and free hosting setup</li>
+                            <li>2 rounds of revisions (one combined list of changes per round)</li>
+                            <li>Ownership of the finished site once paid in full</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>What&rsquo;s not included</h3>
+                        <ul>
+                            <li>Online stores with live payments, customer accounts, or databases (quoted separately)</li>
+                            <li>Logo design or custom graphics</li>
+                            <li>Extra pages ($99 each) or copywriting ($69 per page) &mdash; available as add-ons</li>
+                            <li>Domain fees (about $30/yr), paid by you at cost</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
+            <p class="pricing-foot">All prices in CAD. Online stores with live payments, customer accounts, and databases are quoted separately.<br>Domain fees are paid by you (about $30/yr for a .com), registered in your name. Stripe charges its own card fees. <a href="#contact">Email me with your questions.</a></p>
             <p class="pricing-foot">Full terms: <a href="agreement.html">Website Design Agreement</a> (printable as a PDF). You review and accept it before paying.</p>
 
             <div class="addons">
@@ -193,34 +193,34 @@
     <!-- ===== Care plans ===== -->
     <section id="care" class="section section-alt">
         <div class="wrap">
-            <div class="section-head" data-fx>
+            <div class="section-head">
                 <h2>Monthly care plans</h2>
                 <p>Optional — keep your site updated, secure, and looking sharp without lifting a finger. Cancel anytime.</p>
             </div>
-            <div class="care-grid" id="careGrid" data-fx></div>
+            <div class="care-grid" id="careGrid"></div>
         </div>
     </section>
 
     <!-- ===== Process ===== -->
     <section class="section section-alt" aria-labelledby="process-h">
         <div class="wrap">
-            <div class="section-head" data-fx>
+            <div class="section-head">
                 <h2 id="process-h">How it works</h2>
                 <p>Simple, fast, and friendly — from first email to launch.</p>
             </div>
             <ol class="process-steps">
-                <li data-fx><span class="step-num">1</span><h3>Order or enquire</h3><p>Order online or email me your questions. Pay a $99 non-refundable deposit through Stripe to reserve your spot.</p></li>
-                <li data-fx data-fx-delay="80"><span class="step-num">2</span><h3>Share your brief</h3><p>Send me your brand, content, and goals. I plan the site around them.</p></li>
-                <li data-fx data-fx-delay="160"><span class="step-num">3</span><h3>Design &amp; build</h3><p>I design and develop your site, with updates along the way.</p></li>
-                <li data-fx data-fx-delay="240"><span class="step-num">4</span><h3>Launch</h3><p>I walk you through the finished site, connect your domain, and take it live. Add a care plan to keep it humming.</p></li>
+                <li><span class="step-num">1</span><h3>Order or enquire</h3><p>Order online or email me your questions. Pay a $99 non-refundable deposit through Stripe to reserve your spot.</p></li>
+                <li><span class="step-num">2</span><h3>Share your brief</h3><p>Send me your brand, content, and goals. I plan the site around them.</p></li>
+                <li><span class="step-num">3</span><h3>Design &amp; build</h3><p>I design and develop your site, with updates along the way.</p></li>
+                <li><span class="step-num">4</span><h3>Launch</h3><p>I walk you through the finished site, connect your domain, and take it live. Add a care plan to keep it humming.</p></li>
             </ol>
         </div>
     </section>
 
     <!-- ===== Contact ===== -->
-    <section id="contact" class="section section-dark">
+    <section id="contact" class="section zone-dark">
         <div class="wrap contact-grid">
-            <div class="contact-info" data-fx>
+            <div class="contact-info">
                 <h2>Start your project</h2>
                 <p>Tell me about your business and what you need. I reply within 1–2 business days with ideas and a clear quote — no pressure. Reach me by email or with the form below.</p>
                 <ul class="contact-list">
@@ -228,7 +228,7 @@
                     <li><b>Based in</b>Hamilton, Ontario · Serving the Greater Toronto Area</li>
                 </ul>
             </div>
-            <form class="contact-form" id="contactForm" aria-label="Project request" data-consent-purpose="reply to my project request and send me a quote" data-fx data-fx-delay="120">
+            <form class="contact-form" id="contactForm" aria-label="Project request" data-consent-purpose="reply to my project request and send me a quote">
                 <!-- Honeypot: hidden from people, bots fill it → Web3Forms rejects the spam -->
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
                 <p class="form-req-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
@@ -267,35 +267,41 @@
         </div>
     </section>
 
-    <!-- ===== Policies (refunds / taxes / terms) ===== -->
-    <section id="policies" class="section section-alt">
+    <!-- ===== Policies (refunds / taxes / terms) — accessible accordion ===== -->
+    <section id="policies" class="section zone-dark">
         <div class="wrap">
-            <div class="section-head" data-fx>
+            <div class="section-head">
                 <h2>Policies &amp; the fine print</h2>
-                <p>Clear terms so you know exactly how working together — and paying — works.</p>
+                <p>Clear terms so you know exactly how working together — and paying — works. Select a heading to expand it.</p>
             </div>
-            <div class="policy-grid">
-                <div class="policy-card" data-fx>
-                    <h3>Deposits &amp; refunds</h3>
-                    <p>The $99 deposit reserves your place in my schedule and is credited toward your project total. It is <b>non-refundable</b>, as it covers the planning, scheduling, and development time committed to your project. If I cancel or am unable to deliver your project, your deposit is refunded in full. Refund requests for other payments are reviewed case by case, based on the work completed. Nothing in this policy limits your rights under Ontario consumer protection law.</p>
-                </div>
-                <div class="policy-card" data-fx data-fx-delay="80">
-                    <h3>Pricing &amp; taxes</h3>
-                    <p>All prices are in Canadian dollars (CAD). As a small Hamilton-based business under the CRA small-supplier threshold, <b>HST is not currently charged</b> on these prices. If that changes, applicable HST (13% in Ontario) will be shown clearly before you pay. Domain registration and third-party fees are billed at cost.</p>
-                </div>
-                <div class="policy-card" data-fx data-fx-delay="160">
-                    <h3>Payments &amp; terms</h3>
-                    <p>All payments are processed securely through <b>Stripe</b>, and your card details are never collected or stored on this site. A $99 non-refundable deposit is required to begin, with the remaining balance due before launch. Care plans are billed monthly and may be cancelled at any time. A receipt is emailed for your records, and any approved refund is returned to your original payment method. Ownership of your website and domain transfers to you once your project is paid in full. For questions, email <a href="mailto:josh@powerstudiostorefront.com">josh@powerstudiostorefront.com</a>.</p>
-                </div>
+            <div class="policy-list">
+                <details class="policy-item">
+                    <summary>Deposits &amp; refunds</summary>
+                    <div class="policy-body">
+                        <p>The $99 deposit reserves your place in my schedule and is credited toward your project total. It is <b>non-refundable</b>, as it covers the planning, scheduling, and development time committed to your project. If I cancel or am unable to deliver your project, your deposit is refunded in full. Refund requests for other payments are reviewed case by case, based on the work completed. Nothing in this policy limits your rights under Ontario consumer protection law.</p>
+                    </div>
+                </details>
+                <details class="policy-item">
+                    <summary>Pricing &amp; taxes</summary>
+                    <div class="policy-body">
+                        <p>All prices are in Canadian dollars (CAD). As a small Hamilton-based business under the CRA small-supplier threshold, <b>HST is not currently charged</b> on these prices. If that changes, applicable HST (13% in Ontario) will be shown clearly before you pay. Domain registration and third-party fees are billed at cost.</p>
+                    </div>
+                </details>
+                <details class="policy-item">
+                    <summary>Payments &amp; terms</summary>
+                    <div class="policy-body">
+                        <p>All payments are processed securely through <b>Stripe</b>, and your card details are never collected or stored on this site. A $99 non-refundable deposit is required to begin, with the remaining balance due before launch. Care plans are billed monthly and may be cancelled at any time. A receipt is emailed for your records, and any approved refund is returned to your original payment method. Ownership of your website and domain transfers to you once your project is paid in full. For questions, email <a href="mailto:josh@powerstudiostorefront.com">josh@powerstudiostorefront.com</a>.</p>
+                    </div>
+                </details>
             </div>
-            <p class="pricing-foot" style="text-align:center;margin-top:24px">See also the <a href="refund-policy.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. The complete terms are in the <a href="agreement.html">Website Design Agreement</a>, covering scope, timeline, revisions, payment, cancellation, and ownership.</p>
+            <p class="pricing-foot" style="margin-top:24px">See also the <a href="refund-policy.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. The complete terms are in the <a href="agreement.html">Website Design Agreement</a>, covering scope, timeline, revisions, payment, cancellation, and ownership.</p>
         </div>
     </section>
 
     </main>
 
     <!-- ===== Footer ===== -->
-    <footer class="site-footer">
+    <footer class="site-footer zone-dark">
         <div class="wrap footer-grid">
             <div>
                 <a href="#top" class="brand brand--footer"><span class="brand-mark" aria-hidden="true">◆</span><span class="brand-name">Power<span>Studio</span></span></a>
@@ -349,7 +355,5 @@
     <script src="form-consent.js" defer></script>
     <script src="dialog-a11y.js" defer></script>
     <script src="app.js" defer></script>
-    <script src="hero-scene.js" defer></script>
-    <script src="fx.js" defer></script>
 </body>
 </html>
