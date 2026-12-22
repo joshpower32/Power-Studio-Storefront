@@ -173,10 +173,11 @@ p { margin: 0 0 1em; }
     .compare-col + .compare-col { border-left: none; border-top: 1px solid var(--line); }
 }
 
-/* ---------- Pricing: one featured package + scope list, side by side ---------- */
-.pricing-layout { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: var(--sp-5); align-items: start; }
-.package-grid { display: contents; }
-.package { background: var(--surface); border: 1px solid var(--accent); color: var(--ink); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4); display: flex; flex-direction: column; position: relative; box-shadow: var(--shadow-dark); }
+/* ---------- Pricing: three tiers, stacked above the scope note ---------- */
+.pricing-layout { display: flex; flex-direction: column; gap: var(--sp-5); }
+.package-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-3); align-items: stretch; }
+.package { background: var(--surface); border: 1px solid var(--line); color: var(--ink); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4); display: flex; flex-direction: column; position: relative; box-shadow: var(--shadow-dark); }
+.package.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, var(--shadow-dark); }
 .package-tag { display: inline-block; background: var(--accent); color: var(--on-accent); font-size: .72rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: var(--sp-2); }
 .package h3 { font-size: 1.4rem; margin: 0 0 4px; color: var(--ink); }
 .package .pkg-for { color: var(--muted); font-size: .9rem; }
@@ -190,9 +191,6 @@ p { margin: 0 0 1em; }
 .scope-note { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); }
 .scope-note h3 { font-size: 1.05rem; margin: 0 0 var(--sp-2); }
 .scope-note ul { margin: 0; padding-left: 1.2rem; line-height: 1.7; color: var(--ink); }
-@media (max-width: 860px) {
-    .pricing-layout { grid-template-columns: 1fr; }
-}
 
 /* ---------- Add-ons ---------- */
 .addons { margin-top: var(--sp-6); }

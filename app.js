@@ -9,12 +9,12 @@
 
 const CONFIG = {
   web3formsKey: "118e9a29-bf8e-4f4b-b262-09ea5a1de6af",
-  deposit: 99,
+  deposit: 500,
   // Change the version whenever you change agreement.html
   agreementUrl: "agreement.html",
-  agreementVersion: "2026-12-13",
-  // Stripe Payment Link for the $99 website deposit
-  stripeDepositLink: "https://buy.stripe.com/bJe5kF2SP0ol2bG6Tv9oc0o",
+  agreementVersion: "2026-12-22",
+  // Stripe Payment Link for the $500 website deposit
+  stripeDepositLink: "https://buy.stripe.com/dRm7sN8d96MJ2bG91D9oc0q",
 };
 
 /* ---------- Framework demos ---------- */
@@ -57,28 +57,37 @@ const PORTFOLIO = [
     tags: ["Inventory", "Calculator"], preview: "https://joshpower32.github.io/Car-Dealership-Framework/" },
 ];
 
-/* ---------- Website package (one price for any demo) ---------- */
+/* ---------- Website packages: three tiers, matched to what's built ---------- */
 const PACKAGES = [
-  { id: "website", name: "Custom Website", price: 699, featured: true, for: "Any demo on this page, or your own idea — same price for every business.",
-    features: ["Built from any demo, including the 3D ones", "Up to 5 pages / sections", "Your branding, content, and colours", "Mobile-friendly and fast", "Contact / booking request form", "Basic SEO setup", "Free hosting setup", "2 rounds of revisions", "Ready to publish within 8 weeks of receiving your materials"] },
+  { id: "essential", name: "Essential", price: 1800, tag: "Standard build",
+    for: "A complete, professional site built from any standard demo on this page — made to turn visitors into enquiries.",
+    features: ["Any standard demo as your starting design", "Up to 5 pages or sections", "Your branding, content, and colours", "Mobile-first, fast-loading build", "Contact / booking form that emails you leads", "Basic SEO setup and free hosting setup", "2 rounds of revisions", "You own the finished site, outright"] },
+  { id: "growth", name: "Growth", price: 3200, featured: true, tag: "Most popular",
+    for: "More site, more support — for a business ready to make its website do real work.",
+    features: ["Everything in Essential", "Up to 8 pages or sections", "Copywriting help, so it reads as good as it looks", "SEO + lead-capture setup tuned to your industry", "One add-on of your choice included", "Priority turnaround", "3 rounds of revisions", "You own the finished site, outright"] },
+  { id: "premium", name: "Premium", price: 5500, tag: "3D build",
+    for: "The full treatment — a three.js-animated, motion-built site for a business that wants to be the best-looking thing in its industry.",
+    features: ["Any 3D demo (fitness, tattoo, medspa, church) as your starting design", "Custom animated hero, built for your brand", "Up to 10 pages or sections", "Included photo session to match the build", "A dedicated planning call", "Top-priority turnaround", "Revisions through final sign-off", "You own the finished site, outright"] },
 ];
 
 /* ---------- Add-ons ---------- */
 const ADDONS = [
-  { id: "addon-page",   name: "Extra page / section", price: 99 },
-  { id: "addon-copy",   name: "Copywriting (1 page)", price: 69 },
-  { id: "addon-domain", name: "Domain registration & setup help", price: 39 },
-  { id: "addon-stripe", name: "Stripe payment links setup (up to 5)", price: 79 },
-  { id: "addon-rush",   name: "Rush delivery",        price: 150 },
+  { id: "addon-page",   name: "Extra page / section", price: 150 },
+  { id: "addon-copy",   name: "Copywriting (1 page)", price: 120 },
+  { id: "addon-domain", name: "Domain registration & setup help", price: 59 },
+  { id: "addon-stripe", name: "Stripe payment links setup (up to 5)", price: 99 },
+  { id: "addon-rush",   name: "Rush delivery",        price: 250 },
 ];
 
 /* ---------- Care plans ---------- */
+// TODO: each stripeLink below is still the OLD link at the OLD price —
+// replace all three with new Payment Links at $89 / $179 / $299 before launch
 const CARE = [
-  { id: "basic", name: "Care Basic", price: 29, stripeLink: "https://buy.stripe.com/9B6fZjalh3Ax6rWa5H9oc0l",
+  { id: "basic", name: "Care Basic", price: 89, stripeLink: "https://buy.stripe.com/7sY28t8d99YVdUocdP9oc0r",
     features: ["Hosting & domain management", "Security & software updates", "Up to 30 min of edits / month", "Email support"] },
-  { id: "plus", name: "Care Plus", price: 59, featured: true, stripeLink: "https://buy.stripe.com/cNi8wR2SP9YVbMg1zb9oc0m",
+  { id: "plus", name: "Care Plus", price: 179, featured: true, stripeLink: "https://buy.stripe.com/00w14p8d99YVbMg91D9oc0s",
     features: ["Everything in Basic", "1 hour of content updates / month", "Monthly analytics snapshot", "Priority support"] },
-  { id: "pro", name: "Care Pro", price: 99, stripeLink: "https://buy.stripe.com/3cI00lgJF9YVeYs2Df9oc0n",
+  { id: "pro", name: "Care Pro", price: 299, stripeLink: "https://buy.stripe.com/3cIaEZ7955IFbMggu59oc0t",
     features: ["Everything in Plus", "Store / listing management", "Quarterly content refresh", "Ongoing SEO & speed tuning"] },
 ];
 
@@ -484,7 +493,7 @@ function openOrderModal() {
     }
     cart = []; saveCart(); updateCartCount(); renderCartItems();
     if (personal) {
-      $("checkoutBody").innerHTML = `<div class="co-head"><p class="pay-eyebrow">Request ${esc(orderNumber)}</p><h3 id="coTitle" tabindex="-1">Request sent</h3><p class="muted">Nothing has been charged. I'll email you the agreement to review, usually within 1–2 business days.</p></div>`;
+      $("checkoutBody").innerHTML = `<div class="co-head"><p class="pay-eyebrow">Request ${esc(orderNumber)}</p><h3 id="coTitle" tabindex="-1">Request sent</h3><p class="muted">Nothing has been charged. I'll email you the agreement to review, usually within 1–3 business days.</p></div>`;
       $("coTitle").focus();
       return;
     }
@@ -551,7 +560,7 @@ function renderWork() {
 function renderPackages() {
   $("packageGrid").innerHTML = PACKAGES.map((p) => `
     <div class="package ${p.featured ? "featured" : ""}">
-      <span class="package-tag">One flat price</span>
+      <span class="package-tag">${esc(p.tag)}</span>
       <h3>${esc(p.name)}</h3>
       <p class="pkg-for">${esc(p.for)}</p>
       <div class="price">${money(p.price)}<small> one-time</small></div>
@@ -692,7 +701,7 @@ $("contactForm").addEventListener("submit", async (e) => {
     const data = await res.json();
     if (res.ok && data.success) {
       form.reset();
-      toast(`Thanks ${firstName} — got it! I'll reply within 1–2 business days.`);
+      toast(`Thanks ${firstName} — got it! I'll reply within 1–3 business days.`);
       $("contactNote").textContent = "Request sent ✓ — I'll reply by email.";
     } else {
       throw new Error(data.message || "Send failed");
