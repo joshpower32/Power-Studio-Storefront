@@ -80,8 +80,6 @@ const ADDONS = [
 ];
 
 /* ---------- Care plans ---------- */
-// TODO: each stripeLink below is still the OLD link at the OLD price —
-// replace all three with new Payment Links at $89 / $179 / $299 before launch
 const CARE = [
   { id: "basic", name: "Care Basic", price: 89, stripeLink: "https://buy.stripe.com/7sY28t8d99YVdUocdP9oc0r",
     features: ["Hosting & domain management", "Security & software updates", "Up to 30 min of edits / month", "Email support"] },
