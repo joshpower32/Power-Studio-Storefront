@@ -31,6 +31,12 @@ const PORTFOLIO = [
   { id: "church", name: "Church & Community", tagline: "3D build", url: "https://joshpower32.github.io/Church-Framework/",
     desc: "Candlelit 3D hero, a ministry finder that helps visitors find their place, plan-a-visit form, and giving — for churches, charities, and community organizations.",
     tags: ["3D", "Ministry finder", "Plan a visit"], preview: "https://joshpower32.github.io/Church-Framework/" },
+  { id: "dentist", name: "Dental Studio", tagline: "3D build", url: "https://joshpower32.github.io/Dentist-Framework/",
+    desc: "A precision mesh-grid 3D hero, a treatment finder that turns browsers into booked appointments, honest pricing, and a clear cancellation policy — for dentists and dental clinics.",
+    tags: ["3D", "Treatment finder", "Booking"], preview: "https://joshpower32.github.io/Dentist-Framework/" },
+  { id: "salon", name: "Hair & Beauty Salon", tagline: "3D build", url: "https://joshpower32.github.io/Salon-Framework/",
+    desc: "A soft bokeh-glow 3D hero, a style-filterable work gallery, a service finder that books appointments, and stylist profiles — for salons and beauty studios.",
+    tags: ["3D", "Gallery", "Booking"], preview: "https://joshpower32.github.io/Salon-Framework/" },
   { id: "realestate", name: "Real Estate Agent", tagline: "Agent site", url: "https://joshpower32.github.io/Real-Estate-Framework/",
     desc: "For real estate agents, salespeople, and interior decorators — property listings, mortgage calculator, and lead-capture forms that bring you buyer and seller leads.",
     tags: ["Listings", "Lead capture"], preview: "https://joshpower32.github.io/Real-Estate-Framework/" },
@@ -67,7 +73,7 @@ const PACKAGES = [
     features: ["Everything in Essential", "Up to 8 pages or sections", "Copywriting help, so it reads as good as it looks", "SEO + lead-capture setup tuned to your industry", "One add-on of your choice included", "Priority turnaround", "3 rounds of revisions", "You own the finished site, outright"] },
   { id: "premium", name: "Premium", price: 5500, tag: "3D build",
     for: "The full treatment — a three.js-animated, motion-built site for a business that wants to be the best-looking thing in its industry.",
-    features: ["Any 3D demo (fitness, tattoo, medspa, church) as your starting design", "Custom animated hero, built for your brand", "Up to 10 pages or sections", "Included photo session to match the build", "A dedicated planning call", "Top-priority turnaround", "Revisions through final sign-off", "You own the finished site, outright"] },
+    features: ["Any 3D-motion demo on this page as your starting design", "Custom animated hero, built for your brand", "Up to 10 pages or sections", "Included photo session to match the build", "A dedicated planning call", "Top-priority turnaround", "Revisions through final sign-off", "You own the finished site, outright"] },
 ];
 
 /* ---------- Add-ons ---------- */
